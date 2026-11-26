@@ -1,5 +1,6 @@
 import mongoose from 'mongoose';
 import Profile from '../models/Profile.js';
+import cloudinary from '../config/cloudinary.js';
 import { getStore, saveStore } from '../config/fallbackStore.js';
 
 const isMongoActive = () => mongoose.connection.readyState === 1;
@@ -109,7 +110,12 @@ export const uploadProfileImage = async (req, res) => {
       return res.status(400).json({ success: false, message: 'No image file uploaded' });
     }
 
-    const imageUrl = `/uploads/${req.file.filename}`;
+    // Upload the file to Cloudinary and use the secure URL as the image URL
+    const cloudinaryUpload = await cloudinary.uploader.upload(req.file.path, {
+      folder: 'profile_pics',
+      resource_type: 'image',
+    });
+    const imageUrl = cloudinaryUpload.secure_url;
 
     if (isMongoActive()) {
       let profile = await Profile.findOne();
