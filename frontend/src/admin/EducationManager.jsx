@@ -137,7 +137,7 @@ export const EducationManager = ({ triggerToast }) => {
 
         <button
           onClick={openAddModal}
-          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-white bg-blue-600 hover:bg-blue-500 shadow-md shadow-blue-600/30 transition-all hover:scale-[1.02]"
+          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-black bg-emerald-500 hover:bg-emerald-400 font-semibold shadow-md shadow-emerald-500/20 transition-all hover:scale-[1.02]"
         >
           <Plus size={16} />
           <span>Add Education Record</span>
@@ -149,11 +149,11 @@ export const EducationManager = ({ triggerToast }) => {
         {education.map((item) => (
           <div
             key={item._id || item.degree}
-            className="glass-card p-6 rounded-2xl flex flex-col sm:flex-row sm:items-start justify-between gap-6 border border-slate-800"
+            className="bg-[#141418] border border-[#27272A] p-6 rounded-2xl flex flex-col sm:flex-row sm:items-start justify-between gap-6 border border-[#27272A]"
           >
             <div className="space-y-2 flex-1">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-blue-500/20 text-cyan-300 border border-blue-500/30">
+                <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
                   {item.grade || 'Grade N/A'}
                 </span>
                 <span className="text-xs font-mono text-slate-400">
@@ -162,7 +162,7 @@ export const EducationManager = ({ triggerToast }) => {
               </div>
 
               <h3 className="text-lg font-bold text-white">{item.degree}</h3>
-              <p className="text-sm font-semibold text-blue-400">{item.department}</p>
+              <p className="text-sm font-semibold text-emerald-400">{item.department}</p>
               <p className="text-xs text-slate-300">{item.institution}</p>
 
               {item.description && (
@@ -189,7 +189,7 @@ export const EducationManager = ({ triggerToast }) => {
             <div className="flex sm:flex-col items-center gap-2 shrink-0">
               <button
                 onClick={() => openEditModal(item)}
-                className="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition-colors"
+                className="p-2 rounded-xl bg-[#141418] hover:bg-slate-700 text-slate-300 hover:text-white transition-colors"
                 title="Edit record"
               >
                 <Pencil size={16} />
@@ -197,7 +197,7 @@ export const EducationManager = ({ triggerToast }) => {
               <button
                 onClick={() => handleDelete(item._id, item.degree)}
                 disabled={deletingId === item._id}
-                className="p-2 rounded-xl bg-slate-800 hover:bg-red-500/20 text-slate-400 hover:text-red-400 transition-colors disabled:opacity-50"
+                className="p-2 rounded-xl bg-[#141418] hover:bg-red-500/20 text-slate-400 hover:text-red-400 transition-colors disabled:opacity-50"
                 title="Delete record"
               >
                 {deletingId === item._id ? (
@@ -214,14 +214,14 @@ export const EducationManager = ({ triggerToast }) => {
       {/* Add / Edit Modal */}
       {isModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm animate-in fade-in duration-200 overflow-y-auto">
-          <div className="glass-card w-full max-w-xl p-6 sm:p-8 rounded-3xl border border-slate-700 shadow-2xl relative my-8">
+          <div className="bg-[#141418] border border-[#27272A] w-full max-w-xl p-6 sm:p-8 rounded-3xl border border-[#27272A] shadow-2xl relative my-8">
             <div className="flex items-center justify-between mb-5">
               <h3 className="text-xl font-bold text-white">
                 {editingItem ? 'Edit Education Record' : 'Add Education Record'}
               </h3>
               <button
                 onClick={closeModal}
-                className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800"
+                className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-[#141418]"
               >
                 <X size={20} />
               </button>
@@ -237,7 +237,7 @@ export const EducationManager = ({ triggerToast }) => {
                   value={formData.institution}
                   onChange={(e) => setFormData({ ...formData, institution: e.target.value })}
                   placeholder="AJ Institute of Engineering and Technology, Mangalore"
-                  className="w-full px-4 py-2.5 rounded-xl glass-input text-sm"
+                  className="w-full px-4 py-2.5 rounded-xl bg-[#09090B] border border-[#27272A] text-zinc-100 focus:border-emerald-500 text-sm"
                   required
                 />
               </div>
@@ -250,7 +250,7 @@ export const EducationManager = ({ triggerToast }) => {
                     value={formData.degree}
                     onChange={(e) => setFormData({ ...formData, degree: e.target.value })}
                     placeholder="Bachelor of Engineering (B.E.)"
-                    className="w-full px-4 py-2.5 rounded-xl glass-input text-sm"
+                    className="w-full px-4 py-2.5 rounded-xl bg-[#09090B] border border-[#27272A] text-zinc-100 focus:border-emerald-500 text-sm"
                     required
                   />
                 </div>
@@ -264,7 +264,7 @@ export const EducationManager = ({ triggerToast }) => {
                     value={formData.department}
                     onChange={(e) => setFormData({ ...formData, department: e.target.value })}
                     placeholder="Information Science and Engineering"
-                    className="w-full px-4 py-2.5 rounded-xl glass-input text-sm"
+                    className="w-full px-4 py-2.5 rounded-xl bg-[#09090B] border border-[#27272A] text-zinc-100 focus:border-emerald-500 text-sm"
                     required
                   />
                 </div>
@@ -278,7 +278,7 @@ export const EducationManager = ({ triggerToast }) => {
                     value={formData.startYear}
                     onChange={(e) => setFormData({ ...formData, startYear: e.target.value })}
                     placeholder="2021"
-                    className="w-full px-4 py-2.5 rounded-xl glass-input text-sm"
+                    className="w-full px-4 py-2.5 rounded-xl bg-[#09090B] border border-[#27272A] text-zinc-100 focus:border-emerald-500 text-sm"
                   />
                 </div>
 
@@ -291,7 +291,7 @@ export const EducationManager = ({ triggerToast }) => {
                     value={formData.endYear}
                     onChange={(e) => setFormData({ ...formData, endYear: e.target.value })}
                     placeholder="2025"
-                    className="w-full px-4 py-2.5 rounded-xl glass-input text-sm"
+                    className="w-full px-4 py-2.5 rounded-xl bg-[#09090B] border border-[#27272A] text-zinc-100 focus:border-emerald-500 text-sm"
                   />
                 </div>
 
@@ -302,7 +302,7 @@ export const EducationManager = ({ triggerToast }) => {
                     value={formData.grade}
                     onChange={(e) => setFormData({ ...formData, grade: e.target.value })}
                     placeholder="8.8 CGPA"
-                    className="w-full px-4 py-2.5 rounded-xl glass-input text-sm"
+                    className="w-full px-4 py-2.5 rounded-xl bg-[#09090B] border border-[#27272A] text-zinc-100 focus:border-emerald-500 text-sm"
                   />
                 </div>
               </div>
@@ -314,7 +314,7 @@ export const EducationManager = ({ triggerToast }) => {
                   value={formData.location}
                   onChange={(e) => setFormData({ ...formData, location: e.target.value })}
                   placeholder="Mangalore, Karnataka"
-                  className="w-full px-4 py-2.5 rounded-xl glass-input text-sm"
+                  className="w-full px-4 py-2.5 rounded-xl bg-[#09090B] border border-[#27272A] text-zinc-100 focus:border-emerald-500 text-sm"
                 />
               </div>
 
@@ -325,7 +325,7 @@ export const EducationManager = ({ triggerToast }) => {
                   value={formData.description}
                   onChange={(e) => setFormData({ ...formData, description: e.target.value })}
                   placeholder="Core coursework and foundational topics..."
-                  className="w-full px-4 py-2.5 rounded-xl glass-input text-sm resize-none"
+                  className="w-full px-4 py-2.5 rounded-xl bg-[#09090B] border border-[#27272A] text-zinc-100 focus:border-emerald-500 text-sm resize-none"
                 />
               </div>
 
@@ -338,11 +338,11 @@ export const EducationManager = ({ triggerToast }) => {
                   value={formData.highlights}
                   onChange={(e) => setFormData({ ...formData, highlights: e.target.value })}
                   placeholder="Consistent academic excellence in ISE&#10;Active member of Coding Club"
-                  className="w-full px-4 py-2.5 rounded-xl glass-input text-sm"
+                  className="w-full px-4 py-2.5 rounded-xl bg-[#09090B] border border-[#27272A] text-zinc-100 focus:border-emerald-500 text-sm"
                 />
               </div>
 
-              <div className="pt-4 border-t border-slate-800 flex items-center justify-end gap-3">
+              <div className="pt-4 border-t border-[#27272A] flex items-center justify-end gap-3">
                 <button
                   type="button"
                   onClick={closeModal}
@@ -353,7 +353,7 @@ export const EducationManager = ({ triggerToast }) => {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl text-xs font-semibold text-white bg-blue-600 hover:bg-blue-500 shadow-md transition-all disabled:opacity-50"
+                  className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl text-xs font-semibold text-black bg-emerald-500 hover:bg-emerald-400 font-semibold shadow-md transition-all disabled:opacity-50"
                 >
                   {loading ? (
                     <Loader2 size={16} className="animate-spin" />

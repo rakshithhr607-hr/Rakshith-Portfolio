@@ -79,6 +79,7 @@ export const CertificationsManager = ({ triggerToast }) => {
     setEditingCert(null);
     setImageFile(null);
     setImagePreview('');
+    setUploadingImage(false);
   };
 
   const handleImageFileChange = (e) => {
@@ -87,6 +88,12 @@ export const CertificationsManager = ({ triggerToast }) => {
       setImageFile(file);
       setImagePreview(URL.createObjectURL(file));
     }
+  };
+
+  const handleRemoveImage = () => {
+    setImageFile(null);
+    setImagePreview('');
+    setFormData((prev) => ({ ...prev, certificateImage: '' }));
   };
 
   const handleSubmit = async (e) => {
@@ -100,12 +107,18 @@ export const CertificationsManager = ({ triggerToast }) => {
       setLoading(true);
 
       let finalImageUrl = formData.certificateImage;
+      let finalPublicId = editingCert?.certificateImagePublicId || '';
+
       if (imageFile) {
+        setUploadingImage(true);
         const imgData = new FormData();
         imgData.append('image', imageFile);
         const uploadRes = await api.certifications.uploadImage(imgData);
-        if (uploadRes.success) {
+        if (uploadRes && uploadRes.success && uploadRes.imageUrl) {
           finalImageUrl = uploadRes.imageUrl;
+          finalPublicId = uploadRes.publicId || '';
+        } else {
+          throw new Error(uploadRes?.message || 'Failed to upload certificate image to Cloudinary');
         }
       }
 
@@ -117,6 +130,7 @@ export const CertificationsManager = ({ triggerToast }) => {
         credentialId: formData.credentialId,
         credentialUrl: formData.credentialUrl,
         certificateImage: finalImageUrl,
+        certificateImagePublicId: finalPublicId,
         skillsCovered: formData.skillsCovered
           .split(',')
           .map((s) => s.trim())
@@ -137,6 +151,7 @@ export const CertificationsManager = ({ triggerToast }) => {
       triggerToast('Operation failed: ' + err.message, 'error');
     } finally {
       setLoading(false);
+      setUploadingImage(false);
     }
   };
 
@@ -170,7 +185,7 @@ export const CertificationsManager = ({ triggerToast }) => {
 
         <button
           onClick={openAddModal}
-          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-white bg-blue-600 hover:bg-blue-500 shadow-md shadow-blue-600/30 transition-all hover:scale-[1.02]"
+          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-black bg-emerald-500 hover:bg-emerald-400 font-semibold shadow-md shadow-emerald-500/20 transition-all hover:scale-[1.02]"
         >
           <Plus size={16} />
           <span>Add New Certification</span>
@@ -185,7 +200,7 @@ export const CertificationsManager = ({ triggerToast }) => {
           return (
             <div
               key={cert._id || cert.title}
-              className="glass-card p-6 rounded-2xl flex flex-col justify-between border border-slate-800 space-y-4"
+              className="bg-[#141418] border border-[#27272A] p-6 rounded-2xl flex flex-col justify-between border border-[#27272A] space-y-4"
             >
               <div>
                 <div className="flex items-start justify-between gap-2 mb-3">
@@ -193,7 +208,7 @@ export const CertificationsManager = ({ triggerToast }) => {
                     <ShieldCheck size={22} />
                   </div>
                   {cert.issueDate && (
-                    <span className="flex items-center gap-1 text-[11px] font-mono px-2 py-0.5 rounded-md bg-slate-800 text-slate-300 border border-slate-700">
+                    <span className="flex items-center gap-1 text-[11px] font-mono px-2 py-0.5 rounded-md bg-[#141418] text-slate-300 border border-[#27272A]">
                       <Calendar size={11} className="text-emerald-400" />
                       <span>{cert.issueDate}</span>
                     </span>
@@ -201,12 +216,27 @@ export const CertificationsManager = ({ triggerToast }) => {
                 </div>
 
                 <h3 className="text-base font-bold text-white">{cert.title}</h3>
-                <p className="text-xs font-semibold text-cyan-400 mt-0.5">{cert.issuer}</p>
+                <p className="text-xs font-semibold text-emerald-300 mt-0.5">{cert.issuer}</p>
 
                 {cert.credentialId && (
                   <p className="text-[11px] font-mono text-slate-400 mt-2 truncate">
                     ID: <span className="text-slate-300">{cert.credentialId}</span>
                   </p>
+                )}
+
+                {/* Storage Status Badge */}
+                {cert.certificateImage && (
+                  <div className="mt-1">
+                    {cert.certificateImage.startsWith('http') ? (
+                      <span className="inline-block px-2 py-0.5 rounded text-[10px] font-mono text-emerald-400 bg-emerald-500/10 border border-emerald-500/20">
+                        Cloudinary Stored
+                      </span>
+                    ) : (
+                      <span className="inline-block px-2 py-0.5 rounded text-[10px] font-mono text-amber-400 bg-amber-500/10 border border-amber-500/20">
+                        Legacy storage — edit to upload to Cloudinary
+                      </span>
+                    )}
+                  </div>
                 )}
 
                 {/* Covered Skills */}
@@ -215,19 +245,42 @@ export const CertificationsManager = ({ triggerToast }) => {
                     {cert.skillsCovered.map((s, idx) => (
                       <span
                         key={idx}
-                        className="px-2 py-0.5 rounded text-[10px] font-mono bg-slate-800 text-slate-300 border border-slate-700/80"
+                        className="px-2 py-0.5 rounded text-[10px] font-mono bg-[#141418] text-slate-300 border border-[#27272A]/80"
                       >
                         {s}
                       </span>
                     ))}
                   </div>
                 )}
+
+                {/* Certificate Image Preview */}
+                {imgUrl && (
+                  <div className="mt-3 rounded-lg overflow-hidden border border-[#27272A]/80 bg-[#09090B]/60 aspect-video max-h-36 relative group/adminImg">
+                    <img
+                      src={imgUrl}
+                      alt={cert.title}
+                      className="w-full h-full object-cover group-hover/adminImg:scale-105 transition-transform"
+                      onError={(e) => {
+                        e.currentTarget.parentElement.style.display = 'none';
+                      }}
+                    />
+                    <a
+                      href={imgUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="absolute inset-0 bg-slate-950/60 opacity-0 group-hover/adminImg:opacity-100 flex items-center justify-center gap-1 text-xs text-white transition-opacity"
+                    >
+                      <span>View Full Image</span>
+                      <ExternalLink size={12} />
+                    </a>
+                  </div>
+                )}
               </div>
 
               {/* Bottom Actions */}
-              <div className="pt-3 border-t border-slate-800 flex items-center justify-between gap-2">
-                <div>
-                  {cert.credentialUrl ? (
+              <div className="pt-3 border-t border-[#27272A] flex items-center justify-between gap-2">
+                <div className="flex items-center gap-3 flex-wrap">
+                  {cert.credentialUrl && (
                     <a
                       href={cert.credentialUrl}
                       target="_blank"
@@ -237,17 +290,19 @@ export const CertificationsManager = ({ triggerToast }) => {
                       <span>Verify Link</span>
                       <ExternalLink size={12} />
                     </a>
-                  ) : imgUrl ? (
+                  )}
+                  {imgUrl && (
                     <a
                       href={imgUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-xs text-emerald-400 hover:underline flex items-center gap-1 font-mono"
+                      className="text-xs text-emerald-300 hover:underline flex items-center gap-1 font-mono"
                     >
                       <span>Certificate File</span>
                       <ExternalLink size={12} />
                     </a>
-                  ) : (
+                  )}
+                  {!cert.credentialUrl && !imgUrl && (
                     <span className="text-[11px] text-slate-500 font-mono">No link set</span>
                   )}
                 </div>
@@ -255,7 +310,7 @@ export const CertificationsManager = ({ triggerToast }) => {
                 <div className="flex items-center gap-1.5">
                   <button
                     onClick={() => openEditModal(cert)}
-                    className="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition-colors"
+                    className="p-1.5 rounded-lg bg-[#141418] hover:bg-slate-700 text-slate-300 hover:text-white transition-colors"
                     title="Edit certification"
                   >
                     <Pencil size={15} />
@@ -263,7 +318,7 @@ export const CertificationsManager = ({ triggerToast }) => {
                   <button
                     onClick={() => handleDelete(cert._id, cert.title)}
                     disabled={deletingId === cert._id}
-                    className="p-1.5 rounded-lg bg-slate-800 hover:bg-red-500/20 text-slate-400 hover:text-red-400 transition-colors disabled:opacity-50"
+                    className="p-1.5 rounded-lg bg-[#141418] hover:bg-red-500/20 text-slate-400 hover:text-red-400 transition-colors disabled:opacity-50"
                     title="Delete certification"
                   >
                     {deletingId === cert._id ? (
@@ -282,14 +337,14 @@ export const CertificationsManager = ({ triggerToast }) => {
       {/* Add / Edit Modal */}
       {isModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm animate-in fade-in duration-200 overflow-y-auto">
-          <div className="glass-card w-full max-w-xl p-6 sm:p-8 rounded-3xl border border-slate-700 shadow-2xl relative my-8">
+          <div className="bg-[#141418] border border-[#27272A] w-full max-w-xl p-6 sm:p-8 rounded-3xl border border-[#27272A] shadow-2xl relative my-8">
             <div className="flex items-center justify-between mb-5">
               <h3 className="text-xl font-bold text-white">
                 {editingCert ? `Edit: ${editingCert.title}` : 'Add New Certification'}
               </h3>
               <button
                 onClick={closeModal}
-                className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800"
+                className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-[#141418]"
               >
                 <X size={20} />
               </button>
@@ -306,7 +361,7 @@ export const CertificationsManager = ({ triggerToast }) => {
                     value={formData.title}
                     onChange={(e) => setFormData({ ...formData, title: e.target.value })}
                     placeholder="e.g. Meta Full Stack Developer"
-                    className="w-full px-4 py-2.5 rounded-xl glass-input text-sm"
+                    className="w-full px-4 py-2.5 rounded-xl bg-[#09090B] border border-[#27272A] text-zinc-100 focus:border-emerald-500 text-sm"
                     required
                   />
                 </div>
@@ -320,7 +375,7 @@ export const CertificationsManager = ({ triggerToast }) => {
                     value={formData.issuer}
                     onChange={(e) => setFormData({ ...formData, issuer: e.target.value })}
                     placeholder="e.g. Meta / Coursera, MongoDB University"
-                    className="w-full px-4 py-2.5 rounded-xl glass-input text-sm"
+                    className="w-full px-4 py-2.5 rounded-xl bg-[#09090B] border border-[#27272A] text-zinc-100 focus:border-emerald-500 text-sm"
                     required
                   />
                 </div>
@@ -336,7 +391,7 @@ export const CertificationsManager = ({ triggerToast }) => {
                     value={formData.issueDate}
                     onChange={(e) => setFormData({ ...formData, issueDate: e.target.value })}
                     placeholder="e.g. 2024"
-                    className="w-full px-4 py-2.5 rounded-xl glass-input text-sm"
+                    className="w-full px-4 py-2.5 rounded-xl bg-[#09090B] border border-[#27272A] text-zinc-100 focus:border-emerald-500 text-sm"
                   />
                 </div>
 
@@ -349,7 +404,7 @@ export const CertificationsManager = ({ triggerToast }) => {
                     value={formData.credentialId}
                     onChange={(e) => setFormData({ ...formData, credentialId: e.target.value })}
                     placeholder="e.g. META-FSWD-92837"
-                    className="w-full px-4 py-2.5 rounded-xl glass-input text-sm"
+                    className="w-full px-4 py-2.5 rounded-xl bg-[#09090B] border border-[#27272A] text-zinc-100 focus:border-emerald-500 text-sm"
                   />
                 </div>
               </div>
@@ -363,7 +418,7 @@ export const CertificationsManager = ({ triggerToast }) => {
                   value={formData.credentialUrl}
                   onChange={(e) => setFormData({ ...formData, credentialUrl: e.target.value })}
                   placeholder="https://coursera.org/verify/..."
-                  className="w-full px-4 py-2.5 rounded-xl glass-input text-sm"
+                  className="w-full px-4 py-2.5 rounded-xl bg-[#09090B] border border-[#27272A] text-zinc-100 focus:border-emerald-500 text-sm"
                 />
               </div>
 
@@ -376,18 +431,18 @@ export const CertificationsManager = ({ triggerToast }) => {
                   value={formData.skillsCovered}
                   onChange={(e) => setFormData({ ...formData, skillsCovered: e.target.value })}
                   placeholder="React.js, Node.js, REST APIs, Databases"
-                  className="w-full px-4 py-2.5 rounded-xl glass-input text-sm"
+                  className="w-full px-4 py-2.5 rounded-xl bg-[#09090B] border border-[#27272A] text-zinc-100 focus:border-emerald-500 text-sm"
                 />
               </div>
 
               {/* Certificate Image Upload */}
-              <div className="p-4 rounded-2xl bg-slate-900/60 border border-slate-800 space-y-3">
+              <div className="p-4 rounded-2xl bg-[#09090B]/60 border border-[#27272A] space-y-3">
                 <label className="block text-xs font-mono text-slate-300">
                   Certificate Image (Optional)
                 </label>
 
                 <div className="flex flex-col sm:flex-row items-center gap-4">
-                  <div className="w-20 h-16 rounded-xl bg-slate-800 overflow-hidden border border-slate-700 flex items-center justify-center shrink-0">
+                  <div className="w-20 h-16 rounded-xl bg-[#141418] overflow-hidden border border-[#27272A] flex items-center justify-center shrink-0">
                     {imagePreview ? (
                       <img
                         src={imagePreview}
@@ -400,19 +455,30 @@ export const CertificationsManager = ({ triggerToast }) => {
                   </div>
 
                   <div className="flex-1 space-y-2 w-full">
-                    <input
-                      type="file"
-                      accept="image/*"
-                      id="cert-img-input"
-                      onChange={handleImageFileChange}
-                      className="hidden"
-                    />
-                    <label
-                      htmlFor="cert-img-input"
-                      className="inline-block px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 cursor-pointer"
-                    >
-                      Select Image File
-                    </label>
+                    <div className="flex items-center gap-2">
+                      <input
+                        type="file"
+                        accept="image/*"
+                        id="cert-img-input"
+                        onChange={handleImageFileChange}
+                        className="hidden"
+                      />
+                      <label
+                        htmlFor="cert-img-input"
+                        className="inline-block px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-[#141418] hover:bg-slate-700 text-slate-200 border border-[#27272A] cursor-pointer"
+                      >
+                        Select Image File
+                      </label>
+                      {imagePreview && (
+                        <button
+                          type="button"
+                          onClick={handleRemoveImage}
+                          className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-red-500/10 hover:bg-red-500/20 text-red-400 border border-red-500/20 transition-colors"
+                        >
+                          Remove Image
+                        </button>
+                      )}
+                    </div>
                     <input
                       type="text"
                       value={formData.certificateImage}
@@ -420,14 +486,14 @@ export const CertificationsManager = ({ triggerToast }) => {
                         setFormData({ ...formData, certificateImage: e.target.value });
                         setImagePreview(e.target.value);
                       }}
-                      placeholder="Or enter certificate image URL"
-                      className="w-full px-3 py-1.5 rounded-lg glass-input text-xs"
+                      placeholder="Or enter permanent certificate image URL (Cloudinary)"
+                      className="w-full px-3 py-1.5 rounded-lg bg-[#09090B] border border-[#27272A] text-zinc-100 focus:border-emerald-500 text-xs"
                     />
                   </div>
                 </div>
               </div>
 
-              <div className="pt-4 border-t border-slate-800 flex items-center justify-end gap-3">
+              <div className="pt-4 border-t border-[#27272A] flex items-center justify-end gap-3">
                 <button
                   type="button"
                   onClick={closeModal}
@@ -438,14 +504,19 @@ export const CertificationsManager = ({ triggerToast }) => {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl text-xs font-semibold text-white bg-blue-600 hover:bg-blue-500 shadow-md transition-all disabled:opacity-50"
+                  className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl text-xs font-semibold text-black bg-emerald-500 hover:bg-emerald-400 font-semibold shadow-md transition-all disabled:opacity-50"
                 >
                   {loading ? (
-                    <Loader2 size={16} className="animate-spin" />
+                    <>
+                      <Loader2 size={16} className="animate-spin" />
+                      <span>{uploadingImage ? 'Uploading to Cloudinary...' : 'Saving...'}</span>
+                    </>
                   ) : (
-                    <Save size={16} />
+                    <>
+                      <Save size={16} />
+                      <span>Save Certification</span>
+                    </>
                   )}
-                  <span>Save Certification</span>
                 </button>
               </div>
             </form>

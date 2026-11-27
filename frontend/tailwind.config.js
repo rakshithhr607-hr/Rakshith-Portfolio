@@ -4,25 +4,45 @@ export default {
   darkMode: 'class',
   theme: {
     extend: {
+      fontFamily: {
+        sans: ['Inter', 'sans-serif'],
+        heading: ['"Space Grotesk"', 'sans-serif'],
+        mono: ['"JetBrains Mono"', 'monospace'],
+      },
       colors: {
-        dark: {
-          950: '#030712',
-          900: '#070b14',
-          850: '#0a0f1d',
-          800: '#0f172a',
-          700: '#1e293b',
-          600: '#334155',
+        bg: {
+          primary: '#09090B',
+          surface: '#141418',
+          'surface-hover': '#1C1C22',
+        },
+        border: {
+          subtle: '#27272A',
+        },
+        text: {
+          primary: '#F4F4F5',
+          muted: '#A1A1AA',
         },
         accent: {
+          DEFAULT: '#10B981',
+          emerald: '#10B981',
+          glow: 'rgba(16, 185, 129, 0.16)',
           blue: '#3b82f6',
           purple: '#8b5cf6',
           cyan: '#06b6d4',
-          pink: '#ec4899',
+        },
+        dark: {
+          950: '#09090B',
+          900: '#141418',
+          850: '#18181D',
+          800: '#1C1C22',
+          700: '#27272A',
+          600: '#3F3F46',
         },
       },
       backgroundImage: {
         'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
-        'hero-glow': 'radial-gradient(circle at 50% 50%, rgba(59, 130, 246, 0.15), transparent 50%)',
+        'emerald-radial': 'radial-gradient(circle at 50% 50%, rgba(16, 185, 129, 0.15), transparent 60%)',
+        'hero-glow': 'radial-gradient(circle at 50% 50%, rgba(16, 185, 129, 0.12), transparent 65%)',
       },
       animation: {
         'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',

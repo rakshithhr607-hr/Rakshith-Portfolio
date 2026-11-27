@@ -122,12 +122,12 @@ export const SocialLinksManager = ({ triggerToast }) => {
       </div>
 
       <form onSubmit={handleSubmit} className="space-y-6">
-        <div className="glass-card p-6 sm:p-8 rounded-3xl border border-slate-800 space-y-5">
+        <div className="bg-[#141418] border border-[#27272A] p-6 sm:p-8 rounded-3xl border border-[#27272A] space-y-5">
           {/* GitHub URL */}
           <div>
             <div className="flex items-center justify-between mb-1.5">
               <label className="text-xs font-mono text-slate-300 flex items-center gap-2">
-                <Github size={16} className="text-blue-400" />
+                <Github size={16} className="text-emerald-400" />
                 <span>GitHub Profile URL</span>
               </label>
               {formData.github && (
@@ -135,7 +135,7 @@ export const SocialLinksManager = ({ triggerToast }) => {
                   href={formData.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-xs text-blue-400 hover:text-cyan-300 flex items-center gap-1 font-mono"
+                  className="text-xs text-emerald-400 hover:text-emerald-400 flex items-center gap-1 font-mono"
                 >
                   <span>Test Link</span>
                   <ExternalLink size={12} />
@@ -148,7 +148,7 @@ export const SocialLinksManager = ({ triggerToast }) => {
               value={formData.github}
               onChange={handleChange}
               placeholder="https://github.com/Rakshith-HR"
-              className={`w-full px-4 py-2.5 rounded-xl glass-input text-sm font-mono ${
+              className={`w-full px-4 py-2.5 rounded-xl bg-[#09090B] border border-[#27272A] text-zinc-100 focus:border-emerald-500 text-sm font-mono ${
                 errors.github ? 'border-red-500 ring-1 ring-red-500' : ''
               }`}
             />
@@ -159,7 +159,7 @@ export const SocialLinksManager = ({ triggerToast }) => {
           <div>
             <div className="flex items-center justify-between mb-1.5">
               <label className="text-xs font-mono text-slate-300 flex items-center gap-2">
-                <Linkedin size={16} className="text-cyan-400" />
+                <Linkedin size={16} className="text-emerald-300" />
                 <span>LinkedIn Profile URL</span>
               </label>
               {formData.linkedin && (
@@ -167,7 +167,7 @@ export const SocialLinksManager = ({ triggerToast }) => {
                   href={formData.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-xs text-cyan-400 hover:text-cyan-300 flex items-center gap-1 font-mono"
+                  className="text-xs text-emerald-300 hover:text-emerald-400 flex items-center gap-1 font-mono"
                 >
                   <span>Test Link</span>
                   <ExternalLink size={12} />
@@ -180,7 +180,7 @@ export const SocialLinksManager = ({ triggerToast }) => {
               value={formData.linkedin}
               onChange={handleChange}
               placeholder="https://linkedin.com/in/rakshith-hr"
-              className={`w-full px-4 py-2.5 rounded-xl glass-input text-sm font-mono ${
+              className={`w-full px-4 py-2.5 rounded-xl bg-[#09090B] border border-[#27272A] text-zinc-100 focus:border-emerald-500 text-sm font-mono ${
                 errors.linkedin ? 'border-red-500 ring-1 ring-red-500' : ''
               }`}
             />
@@ -201,7 +201,7 @@ export const SocialLinksManager = ({ triggerToast }) => {
               value={formData.email}
               onChange={handleChange}
               placeholder="rakshith@example.com"
-              className={`w-full px-4 py-2.5 rounded-xl glass-input text-sm font-mono ${
+              className={`w-full px-4 py-2.5 rounded-xl bg-[#09090B] border border-[#27272A] text-zinc-100 focus:border-emerald-500 text-sm font-mono ${
                 errors.email ? 'border-red-500 ring-1 ring-red-500' : ''
               }`}
             />
@@ -233,7 +233,7 @@ export const SocialLinksManager = ({ triggerToast }) => {
               value={formData.twitter}
               onChange={handleChange}
               placeholder="https://x.com/username"
-              className={`w-full px-4 py-2.5 rounded-xl glass-input text-sm font-mono ${
+              className={`w-full px-4 py-2.5 rounded-xl bg-[#09090B] border border-[#27272A] text-zinc-100 focus:border-emerald-500 text-sm font-mono ${
                 errors.twitter ? 'border-red-500 ring-1 ring-red-500' : ''
               }`}
             />
@@ -265,7 +265,7 @@ export const SocialLinksManager = ({ triggerToast }) => {
               value={formData.leetcode}
               onChange={handleChange}
               placeholder="https://leetcode.com/username"
-              className={`w-full px-4 py-2.5 rounded-xl glass-input text-sm font-mono ${
+              className={`w-full px-4 py-2.5 rounded-xl bg-[#09090B] border border-[#27272A] text-zinc-100 focus:border-emerald-500 text-sm font-mono ${
                 errors.leetcode ? 'border-red-500 ring-1 ring-red-500' : ''
               }`}
             />
@@ -278,7 +278,7 @@ export const SocialLinksManager = ({ triggerToast }) => {
           <button
             type="submit"
             disabled={saving}
-            className="inline-flex items-center gap-2 px-8 py-3.5 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 shadow-lg shadow-blue-500/25 transition-all disabled:opacity-70"
+            className="inline-flex items-center gap-2 px-8 py-3.5 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-blue-500 hover:to-indigo-500 shadow-lg shadow-blue-500/25 transition-all disabled:opacity-70"
           >
             {saving ? (
               <>

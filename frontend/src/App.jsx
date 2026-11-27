@@ -1,6 +1,7 @@
 import React from 'react';
 import { Routes, Route, Navigate } from 'react-router-dom';
 import { usePortfolio } from './context/PortfolioContext.jsx';
+import { PhysicsProvider } from './context/PhysicsContext.jsx';
 
 // Public Portfolio Components
 import { Navbar } from './components/Navbar.jsx';
@@ -24,30 +25,32 @@ const PublicPortfolio = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#030712] text-white">
+      <div className="min-h-screen flex items-center justify-center bg-[#09090B] text-[#F4F4F5]">
         <div className="flex flex-col items-center gap-3">
-          <div className="w-12 h-12 border-4 border-blue-500 border-t-transparent rounded-full animate-spin shadow-lg shadow-blue-500/20" />
-          <p className="text-xs font-mono text-slate-400">Loading Portfolio Experience...</p>
+          <div className="w-12 h-12 border-3 border-emerald-500/20 border-t-emerald-500 rounded-full animate-spin shadow-lg shadow-emerald-500/20" />
+          <p className="text-xs font-mono text-zinc-400 tracking-wider">INITIALIZING SIGNAL EMERALD DARK...</p>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-[#030712] text-slate-100 relative selection:bg-blue-600/30 overflow-x-hidden">
-      <Navbar />
-      <main>
-        <HeroSection />
-        <AboutSection />
-        <SkillsSection />
-        <EducationSection />
-        <ProjectsSection />
-        <ExperienceSection />
-        <CertificationsSection />
-        <ContactSection />
-      </main>
-      <Footer />
-    </div>
+    <PhysicsProvider>
+      <div className="min-h-screen bg-[#09090B] text-[#F4F4F5] relative selection:bg-emerald-500/20 selection:text-emerald-300 overflow-x-hidden font-sans">
+        <Navbar />
+        <main>
+          <HeroSection />
+          <AboutSection />
+          <SkillsSection />
+          <EducationSection />
+          <ProjectsSection />
+          <ExperienceSection />
+          <CertificationsSection />
+          <ContactSection />
+        </main>
+        <Footer />
+      </div>
+    </PhysicsProvider>
   );
 };
 

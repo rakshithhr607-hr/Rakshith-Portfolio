@@ -103,14 +103,14 @@ export const ResumeManager = ({ triggerToast }) => {
       </div>
 
       {/* Active Resume Status Card */}
-      <div className="glass-card p-6 sm:p-8 rounded-3xl border border-slate-800 space-y-6">
+      <div className="bg-[#141418] border border-[#27272A] p-6 sm:p-8 rounded-3xl border border-[#27272A] space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <div className="p-3 rounded-2xl bg-rose-500/10 text-rose-400 border border-rose-500/20">
               <FileText size={26} />
             </div>
             <div>
-              <span className="text-[11px] font-mono text-cyan-400 font-semibold uppercase">
+              <span className="text-[11px] font-mono text-emerald-300 font-semibold uppercase">
                 Active Resume File
               </span>
               <h3 className="text-lg font-bold text-white">
@@ -137,8 +137,8 @@ export const ResumeManager = ({ triggerToast }) => {
         {/* Analytics & Metrics */}
         {resume && (
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
-            <div className="p-4 rounded-2xl bg-slate-900/60 border border-slate-800 flex items-center gap-3">
-              <div className="p-2.5 rounded-xl bg-blue-500/10 text-blue-400">
+            <div className="p-4 rounded-2xl bg-[#09090B]/60 border border-[#27272A] flex items-center gap-3">
+              <div className="p-2.5 rounded-xl bg-emerald-500/10 text-emerald-400">
                 <BarChart3 size={18} />
               </div>
               <div>
@@ -149,7 +149,7 @@ export const ResumeManager = ({ triggerToast }) => {
               </div>
             </div>
 
-            <div className="p-4 rounded-2xl bg-slate-900/60 border border-slate-800 flex items-center gap-3">
+            <div className="p-4 rounded-2xl bg-[#09090B]/60 border border-[#27272A] flex items-center gap-3">
               <div className="p-2.5 rounded-xl bg-purple-500/10 text-purple-400">
                 <HardDrive size={18} />
               </div>
@@ -161,7 +161,7 @@ export const ResumeManager = ({ triggerToast }) => {
               </div>
             </div>
 
-            <div className="p-4 rounded-2xl bg-slate-900/60 border border-slate-800 flex items-center gap-3">
+            <div className="p-4 rounded-2xl bg-[#09090B]/60 border border-[#27272A] flex items-center gap-3">
               <div className="p-2.5 rounded-xl bg-emerald-500/10 text-emerald-400">
                 <Clock size={18} />
               </div>
@@ -179,11 +179,11 @@ export const ResumeManager = ({ triggerToast }) => {
 
         {/* Actions Bar */}
         {resume && (
-          <div className="pt-4 border-t border-slate-800 flex flex-wrap items-center justify-between gap-3">
+          <div className="pt-4 border-t border-[#27272A] flex flex-wrap items-center justify-between gap-3">
             <a
               href={downloadUrl}
               download
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-semibold text-white bg-blue-600 hover:bg-blue-500 shadow-md shadow-blue-600/30 transition-all hover:scale-[1.02]"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-semibold text-black bg-emerald-500 hover:bg-emerald-400 font-semibold shadow-md shadow-emerald-500/20 transition-all hover:scale-[1.02]"
             >
               <Download size={15} />
               <span>Test Download Resume</span>
@@ -206,10 +206,10 @@ export const ResumeManager = ({ triggerToast }) => {
       </div>
 
       {/* Upload & Replace Form Card */}
-      <div className="glass-card p-6 sm:p-8 rounded-3xl border border-slate-800 space-y-6">
+      <div className="bg-[#141418] border border-[#27272A] p-6 sm:p-8 rounded-3xl border border-[#27272A] space-y-6">
         <div>
           <h3 className="text-lg font-bold text-white flex items-center gap-2">
-            <Upload size={18} className="text-cyan-400" />
+            <Upload size={18} className="text-emerald-300" />
             <span>Upload or Replace Resume</span>
           </h3>
           <p className="text-xs text-slate-400 mt-1">
@@ -219,8 +219,8 @@ export const ResumeManager = ({ triggerToast }) => {
 
         <form onSubmit={handleUpload} className="space-y-5">
           {/* Drag & Drop / File Picker Container */}
-          <div className="border-2 border-dashed border-slate-700 hover:border-blue-500 rounded-3xl p-8 text-center space-y-3 bg-slate-900/40 transition-colors">
-            <div className="w-14 h-14 rounded-2xl bg-blue-500/10 text-cyan-400 flex items-center justify-center mx-auto">
+          <div className="border-2 border-dashed border-[#27272A] hover:border-emerald-500 rounded-3xl p-8 text-center space-y-3 bg-[#09090B]/40 transition-colors">
+            <div className="w-14 h-14 rounded-2xl bg-emerald-500/10 text-emerald-300 flex items-center justify-center mx-auto">
               <FileText size={28} />
             </div>
 
@@ -234,13 +234,13 @@ export const ResumeManager = ({ triggerToast }) => {
               />
               <label
                 htmlFor="resume-file-picker"
-                className="inline-block px-5 py-2.5 rounded-xl text-xs font-semibold text-white bg-slate-800 hover:bg-slate-700 border border-slate-700 cursor-pointer shadow-md transition-all hover:scale-105"
+                className="inline-block px-5 py-2.5 rounded-xl text-xs font-semibold text-white bg-[#141418] hover:bg-slate-700 border border-[#27272A] cursor-pointer shadow-md transition-all hover:scale-105"
               >
                 Browse PDF File
               </label>
               <p className="text-xs text-slate-400 mt-2 font-mono">
                 {selectedFile ? (
-                  <span className="text-cyan-400 font-bold">Selected: {selectedFile.name}</span>
+                  <span className="text-emerald-300 font-bold">Selected: {selectedFile.name}</span>
                 ) : (
                   'Select a PDF file (Max 10MB)'
                 )}
@@ -257,7 +257,7 @@ export const ResumeManager = ({ triggerToast }) => {
               value={customTitle}
               onChange={(e) => setCustomTitle(e.target.value)}
               placeholder="e.g. Rakshith_HR_Resume.pdf"
-              className="w-full px-4 py-2.5 rounded-xl glass-input text-sm font-mono"
+              className="w-full px-4 py-2.5 rounded-xl bg-[#09090B] border border-[#27272A] text-zinc-100 focus:border-emerald-500 text-sm font-mono"
             />
           </div>
 
@@ -265,7 +265,7 @@ export const ResumeManager = ({ triggerToast }) => {
             <button
               type="submit"
               disabled={!selectedFile || uploading}
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-xs sm:text-sm font-semibold text-white bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 shadow-md shadow-blue-500/30 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-xs sm:text-sm font-semibold text-white bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-blue-500 hover:to-indigo-500 shadow-md shadow-blue-500/30 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {uploading ? (
                 <>

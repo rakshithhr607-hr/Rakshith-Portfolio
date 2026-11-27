@@ -104,7 +104,7 @@ export const MessagesManager = ({ triggerToast }) => {
           <div className="flex items-center gap-2.5">
             <h2 className="text-2xl font-extrabold text-white">Inquiries & Messages</h2>
             {unreadCount > 0 && (
-              <span className="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-blue-500/20 text-cyan-400 border border-blue-500/30 animate-pulse">
+              <span className="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 animate-pulse">
                 {unreadCount} Unread
               </span>
             )}
@@ -116,7 +116,7 @@ export const MessagesManager = ({ triggerToast }) => {
 
         <button
           onClick={fetchMessages}
-          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white border border-slate-700 transition-colors self-start sm:self-auto"
+          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold bg-[#141418] hover:bg-slate-700 text-slate-300 hover:text-white border border-[#27272A] transition-colors self-start sm:self-auto"
         >
           <RefreshCw size={14} className={loading ? 'animate-spin' : ''} />
           <span>Refresh Inbox</span>
@@ -124,14 +124,14 @@ export const MessagesManager = ({ triggerToast }) => {
       </div>
 
       {/* Filters and Search Bar */}
-      <div className="glass-card p-4 rounded-2xl flex flex-col md:flex-row items-center justify-between gap-4 border border-slate-800">
+      <div className="bg-[#141418] border border-[#27272A] p-4 rounded-2xl flex flex-col md:flex-row items-center justify-between gap-4 border border-[#27272A]">
         <div className="flex items-center gap-2 w-full md:w-auto">
           <button
             onClick={() => setFilter('all')}
             className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-colors ${
               filter === 'all'
-                ? 'bg-blue-600 text-white'
-                : 'text-slate-400 hover:text-white hover:bg-slate-800'
+                ? 'bg-emerald-500 text-black font-semibold text-white'
+                : 'text-slate-400 hover:text-white hover:bg-[#141418]'
             }`}
           >
             All ({messages.length})
@@ -140,8 +140,8 @@ export const MessagesManager = ({ triggerToast }) => {
             onClick={() => setFilter('unread')}
             className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-colors ${
               filter === 'unread'
-                ? 'bg-blue-600 text-white'
-                : 'text-slate-400 hover:text-white hover:bg-slate-800'
+                ? 'bg-emerald-500 text-black font-semibold text-white'
+                : 'text-slate-400 hover:text-white hover:bg-[#141418]'
             }`}
           >
             Unread ({unreadCount})
@@ -150,8 +150,8 @@ export const MessagesManager = ({ triggerToast }) => {
             onClick={() => setFilter('read')}
             className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-colors ${
               filter === 'read'
-                ? 'bg-blue-600 text-white'
-                : 'text-slate-400 hover:text-white hover:bg-slate-800'
+                ? 'bg-emerald-500 text-black font-semibold text-white'
+                : 'text-slate-400 hover:text-white hover:bg-[#141418]'
             }`}
           >
             Read ({messages.length - unreadCount})
@@ -166,21 +166,21 @@ export const MessagesManager = ({ triggerToast }) => {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search by sender, email, subject..."
-            className="w-full pl-9 pr-4 py-2 rounded-xl glass-input text-xs"
+            className="w-full pl-9 pr-4 py-2 rounded-xl bg-[#09090B] border border-[#27272A] text-zinc-100 focus:border-emerald-500 text-xs"
           />
         </div>
       </div>
 
       {/* Loading State */}
       {loading ? (
-        <div className="glass-card p-16 rounded-3xl text-center space-y-3">
+        <div className="bg-[#141418] border border-[#27272A] p-16 rounded-3xl text-center space-y-3">
           <Loader2 size={32} className="animate-spin text-blue-500 mx-auto" />
           <p className="text-xs font-mono text-slate-400">Loading messages from MongoDB...</p>
         </div>
       ) : filteredMessages.length === 0 ? (
         /* Empty State */
-        <div className="glass-card p-16 rounded-3xl text-center space-y-3 border border-slate-800">
-          <div className="w-16 h-16 rounded-2xl bg-slate-800 text-slate-500 flex items-center justify-center mx-auto mb-2">
+        <div className="bg-[#141418] border border-[#27272A] p-16 rounded-3xl text-center space-y-3 border border-[#27272A]">
+          <div className="w-16 h-16 rounded-2xl bg-[#141418] text-slate-500 flex items-center justify-center mx-auto mb-2">
             <Inbox size={32} />
           </div>
           <h3 className="text-base font-bold text-white">No Messages Found</h3>
@@ -196,8 +196,8 @@ export const MessagesManager = ({ triggerToast }) => {
           {filteredMessages.map((msg) => (
             <div
               key={msg._id}
-              className={`glass-card p-6 sm:p-7 rounded-3xl border transition-all space-y-4 ${
-                msg.isRead ? 'border-slate-800/80' : 'border-blue-500/50 bg-blue-500/5 shadow-lg'
+              className={`bg-[#141418] border border-[#27272A] p-6 sm:p-7 rounded-3xl border transition-all space-y-4 ${
+                msg.isRead ? 'border-[#27272A]/80' : 'border-emerald-500/50 bg-blue-500/5 shadow-lg'
               }`}
             >
               {/* Message Header */}
@@ -206,8 +206,8 @@ export const MessagesManager = ({ triggerToast }) => {
                   <div
                     className={`w-10 h-10 rounded-2xl flex items-center justify-center font-bold text-sm ${
                       msg.isRead
-                        ? 'bg-slate-800 text-slate-400'
-                        : 'bg-blue-600 text-white shadow-md shadow-blue-500/30'
+                        ? 'bg-[#141418] text-slate-400'
+                        : 'bg-emerald-500 text-black font-semibold text-white shadow-md shadow-blue-500/30'
                     }`}
                   >
                     {msg.name ? msg.name.charAt(0).toUpperCase() : 'U'}
@@ -221,7 +221,7 @@ export const MessagesManager = ({ triggerToast }) => {
                     </div>
                     <a
                       href={`mailto:${msg.email}`}
-                      className="text-xs text-blue-400 hover:underline font-mono"
+                      className="text-xs text-emerald-400 hover:underline font-mono"
                     >
                       {msg.email}
                     </a>
@@ -229,7 +229,7 @@ export const MessagesManager = ({ triggerToast }) => {
                 </div>
 
                 <div className="flex items-center gap-2 text-xs font-mono text-slate-400">
-                  <Clock size={13} className="text-cyan-400" />
+                  <Clock size={13} className="text-emerald-300" />
                   <span>
                     {msg.createdAt
                       ? new Date(msg.createdAt).toLocaleString(undefined, {
@@ -246,16 +246,16 @@ export const MessagesManager = ({ triggerToast }) => {
                 <span className="text-xs font-mono text-slate-400 uppercase tracking-wider block mb-0.5">
                   Subject:
                 </span>
-                <p className="text-sm sm:text-base font-bold text-cyan-300">{msg.subject}</p>
+                <p className="text-sm sm:text-base font-bold text-emerald-400">{msg.subject}</p>
               </div>
 
               {/* Message Body */}
-              <div className="p-4 rounded-2xl bg-slate-900/80 border border-slate-800 text-xs sm:text-sm text-slate-200 leading-relaxed whitespace-pre-wrap font-sans">
+              <div className="p-4 rounded-2xl bg-[#09090B]/80 border border-[#27272A] text-xs sm:text-sm text-slate-200 leading-relaxed whitespace-pre-wrap font-sans">
                 {msg.message}
               </div>
 
               {/* Action Buttons */}
-              <div className="pt-3 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-3">
+              <div className="pt-3 border-t border-[#27272A]/80 flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-2">
                   {/* Convenient Reply Link */}
                   <a
@@ -264,7 +264,7 @@ export const MessagesManager = ({ triggerToast }) => {
                     )}&body=${encodeURIComponent(
                       `Hi ${msg.name},\n\nThank you for reaching out through my portfolio.\n\nBest regards,\nRakshith H R\n\n--- Original Message ---\n${msg.message}`
                     )}`}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-blue-600 hover:bg-blue-500 text-white shadow-md shadow-blue-600/30 transition-all hover:scale-[1.02]"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-emerald-500 hover:bg-emerald-400 text-black font-semibold text-white shadow-md shadow-emerald-500/20 transition-all hover:scale-[1.02]"
                   >
                     <Reply size={14} />
                     <span>Reply by Email</span>
@@ -274,7 +274,7 @@ export const MessagesManager = ({ triggerToast }) => {
                   <button
                     onClick={() => handleToggleRead(msg._id, msg.isRead)}
                     disabled={actionLoadingId === msg._id}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white border border-slate-700 transition-colors"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-[#141418] hover:bg-slate-700 text-slate-300 hover:text-white border border-[#27272A] transition-colors"
                   >
                     {msg.isRead ? (
                       <>

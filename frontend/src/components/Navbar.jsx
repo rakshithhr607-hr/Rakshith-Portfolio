@@ -1,39 +1,45 @@
 import React, { useState, useEffect } from 'react';
-import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, Sun, Moon, Shield, ExternalLink, Download } from 'lucide-react';
-import { useTheme } from '../context/ThemeContext.jsx';
+import { Link } from 'react-router-dom';
+import {
+  Shield,
+  Download,
+  RotateCcw,
+  Magnet,
+  Zap,
+  Menu,
+  X,
+} from 'lucide-react';
 import { usePortfolio } from '../context/PortfolioContext.jsx';
+import { usePhysics } from '../context/PhysicsContext.jsx';
 import api from '../services/api.js';
 
 const navLinks = [
-  { name: 'Home', href: '#home' },
   { name: 'About', href: '#about' },
-  { name: 'Skills', href: '#skills' },
-  { name: 'Education', href: '#education' },
-  { name: 'Projects', href: '#projects' },
-  { name: 'Experience', href: '#experience' },
-  { name: 'Certifications', href: '#certifications' },
+  { name: 'Stack', href: '#skills' },
+  { name: 'Work', href: '#projects' },
   { name: 'Contact', href: '#contact' },
 ];
 
 export const Navbar = () => {
-  const { isDark, toggleTheme } = useTheme();
-  const { profile, resume } = usePortfolio();
+  const { profile } = usePortfolio();
+  const {
+    isZeroG,
+    toggleZeroG,
+    forceMode,
+    setForceMode,
+    resetLayout,
+    triggerImpulse,
+  } = usePhysics();
+
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [activeSection, setActiveSection] = useState('home');
-  const location = useLocation();
+  const [activeSection, setActiveSection] = useState('about');
 
   useEffect(() => {
     const handleScroll = () => {
-      if (window.scrollY > 40) {
-        setScrolled(true);
-      } else {
-        setScrolled(false);
-      }
+      setScrolled(window.scrollY > 20);
 
-      // Scroll spy
-      const sections = navLinks.map((link) => link.href.substring(1));
+      const sections = ['about', 'skills', 'projects', 'contact'];
       const scrollPos = window.scrollY + 120;
 
       for (let i = sections.length - 1; i >= 0; i--) {
@@ -45,7 +51,7 @@ export const Navbar = () => {
       }
     };
 
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
@@ -60,142 +66,180 @@ export const Navbar = () => {
 
   return (
     <nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-250 h-[72px] flex items-center ${
         scrolled
-          ? 'glass-panel py-3 shadow-lg shadow-black/20 border-b border-slate-800/80'
-          : 'bg-transparent py-5'
+          ? 'bg-[#09090B]/90 backdrop-blur-md border-b border-[#27272A] shadow-md shadow-black/50'
+          : 'bg-[#09090B]/40 backdrop-blur-sm border-b border-transparent'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between">
-          {/* Logo / Name */}
+      <div className="page-container flex items-center justify-between">
+        {/* Brand Left: Rakshith with compact glowing emerald live indicator */}
+        <a
+          href="#home"
+          className="flex items-center gap-2.5 group text-base sm:text-lg font-heading font-bold tracking-tight shrink-0"
+        >
+          <div className="relative flex items-center justify-center">
+            <span className="w-2 h-2 rounded-full bg-emerald-500" />
+            <span className="absolute w-3.5 h-3.5 rounded-full bg-emerald-500/30 animate-ping" />
+          </div>
+          <span className="text-[#F4F4F5] group-hover:text-emerald-400 transition-colors">
+            Rakshith
+          </span>
+        </a>
+
+        {/* Center Links */}
+        <div className="hidden md:flex items-center gap-1 bg-[#141418] px-2.5 py-1 rounded-full border border-[#27272A]">
+          {navLinks.map((link) => {
+            const targetId = link.href.substring(1);
+            const isActive = activeSection === targetId;
+            return (
+              <a
+                key={link.name}
+                href={link.href}
+                onClick={(e) => handleNavClick(e, link.href)}
+                className={`px-3.5 py-1 rounded-full text-xs font-mono transition-all duration-150 ${
+                  isActive
+                    ? 'bg-[#1C1C22] text-white border border-emerald-500/40 font-semibold'
+                    : 'text-[#A1A1AA] hover:text-[#F4F4F5]'
+                }`}
+              >
+                {link.name}
+              </a>
+            );
+          })}
+        </div>
+
+        {/* Right: Zero-G Controls & Compact Action Buttons */}
+        <div className="hidden sm:flex items-center gap-2">
+          {/* Zero-G Toggle Group */}
+          <div className="flex items-center gap-1 bg-[#141418] border border-[#27272A] p-0.5 rounded-xl">
+            <button
+              onClick={toggleZeroG}
+              className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-mono transition-colors ${
+                isZeroG
+                  ? 'bg-emerald-500 text-black font-bold shadow-sm shadow-emerald-500/30'
+                  : 'text-[#A1A1AA] hover:text-[#F4F4F5]'
+              }`}
+              title={isZeroG ? 'Disable Zero-G Mode' : 'Enable Zero-G Mode'}
+            >
+              <Zap size={12} className={isZeroG ? 'text-black fill-current' : 'text-emerald-400'} />
+              <span>0-G {isZeroG ? 'ON' : 'OFF'}</span>
+            </button>
+
+            {isZeroG && (
+              <>
+                <button
+                  onClick={() =>
+                    setForceMode(forceMode === 'repulsor' ? 'attractor' : 'repulsor')
+                  }
+                  className="flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-mono text-[#A1A1AA] hover:text-white bg-[#1C1C22]"
+                  title={`Mode: ${forceMode}. Click to switch.`}
+                >
+                  <Magnet size={11} className={forceMode === 'attractor' ? 'text-emerald-400' : 'text-zinc-400'} />
+                  <span className="capitalize">{forceMode}</span>
+                </button>
+
+                <button
+                  onClick={triggerImpulse}
+                  className="px-2 py-1 rounded-lg text-[11px] font-mono text-emerald-400 hover:bg-[#1C1C22]"
+                  title="Apply Zero-G Impulse"
+                >
+                  Impulse
+                </button>
+              </>
+            )}
+
+            <button
+              onClick={resetLayout}
+              className="p-1 rounded-lg text-[#A1A1AA] hover:text-white hover:bg-[#1C1C22] transition-colors"
+              title="Reset Layout"
+              aria-label="Reset Layout"
+            >
+              <RotateCcw size={12} />
+            </button>
+          </div>
+
+          {/* Compact Resume Button */}
           <a
-            href="#home"
-            className="flex items-center gap-2 group text-xl font-bold tracking-tight"
+            href={api.resume.getDownloadUrl()}
+            download
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-mono text-[#F4F4F5] bg-[#141418] hover:bg-[#1C1C22] border border-[#27272A] hover:border-emerald-500/40 transition-colors"
           >
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-blue-600 via-indigo-600 to-cyan-400 flex items-center justify-center text-white shadow-md shadow-blue-500/20 group-hover:scale-105 transition-transform duration-300">
-              <span className="font-mono font-extrabold text-base">R</span>
-            </div>
-            <div className="flex flex-col">
-              <span className="text-slate-100 group-hover:text-blue-400 transition-colors font-extrabold leading-none">
-                {profile?.name || 'Rakshith H R'}
-              </span>
-              <span className="text-[10px] text-cyan-400 font-mono tracking-wider">
-                PORTFOLIO
-              </span>
-            </div>
+            <Download size={12} className="text-emerald-400" />
+            <span>CV</span>
           </a>
 
-          {/* Desktop Nav Links */}
-          <div className="hidden lg:flex items-center gap-1 bg-slate-900/60 p-1.5 rounded-full border border-slate-800/80 backdrop-blur-md">
-            {navLinks.map((link) => {
-              const isActive = activeSection === link.href.substring(1);
-              return (
-                <a
-                  key={link.name}
-                  href={link.href}
-                  onClick={(e) => handleNavClick(e, link.href)}
-                  className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition-all duration-200 ${
-                    isActive
-                      ? 'bg-blue-600 text-white shadow-md shadow-blue-600/30 font-semibold'
-                      : 'text-slate-300 hover:text-white hover:bg-slate-800/60'
-                  }`}
-                >
-                  {link.name}
-                </a>
-              );
-            })}
-          </div>
+          {/* Admin Entry */}
+          <Link
+            to="/admin"
+            className="p-2 rounded-xl text-zinc-400 hover:text-white bg-[#141418] border border-[#27272A] hover:border-zinc-700 transition-colors"
+            title="Admin Portal"
+            aria-label="Admin Portal"
+          >
+            <Shield size={13} />
+          </Link>
+        </div>
 
-          {/* Action buttons (Theme Toggle, Resume & Admin Login) */}
-          <div className="hidden sm:flex items-center gap-3">
-            {/* Theme Toggle */}
-            <button
-              onClick={toggleTheme}
-              className="p-2 rounded-xl bg-slate-800/80 hover:bg-slate-700/80 text-slate-300 hover:text-cyan-400 border border-slate-700/60 transition-colors"
-              title={isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
-              aria-label="Toggle Theme"
-            >
-              {isDark ? <Sun size={18} /> : <Moon size={18} />}
-            </button>
-
-            {/* Resume button */}
-            <a
-              href={api.resume.getDownloadUrl()}
-              download
-              className="hidden md:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 hover:border-blue-500/50 transition-all duration-200 shadow-sm"
-            >
-              <Download size={14} className="text-cyan-400" />
-              <span>Resume</span>
-            </a>
-
-            {/* Admin Portal Entry */}
-            <Link
-              to="/admin"
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white shadow-md shadow-blue-600/30 transition-all duration-200 hover:scale-[1.02]"
-              title="Admin Portal"
-            >
-              <Shield size={14} />
-              <span>Admin Portal</span>
-            </Link>
-          </div>
-
-          {/* Mobile Menu Button */}
-          <div className="flex sm:hidden items-center gap-2">
-            <button
-              onClick={toggleTheme}
-              className="p-2 rounded-lg bg-slate-800 text-slate-300"
-              aria-label="Toggle Theme"
-            >
-              {isDark ? <Sun size={18} /> : <Moon size={18} />}
-            </button>
-            <button
-              onClick={() => setIsOpen(!isOpen)}
-              className="p-2 rounded-lg bg-slate-800 text-slate-300 hover:text-white"
-              aria-label="Toggle Menu"
-            >
-              {isOpen ? <X size={20} /> : <Menu size={20} />}
-            </button>
-          </div>
+        {/* Mobile Menu Button */}
+        <div className="flex md:hidden items-center gap-2">
+          <button
+            onClick={toggleZeroG}
+            className={`px-2 py-1 rounded-lg text-xs font-mono border ${
+              isZeroG
+                ? 'bg-emerald-500 text-black border-emerald-400 font-bold'
+                : 'bg-[#141418] text-zinc-400 border-[#27272A]'
+            }`}
+          >
+            0G {isZeroG ? 'ON' : 'OFF'}
+          </button>
+          <button
+            onClick={() => setIsOpen(!isOpen)}
+            className="p-2 rounded-xl bg-[#141418] text-[#A1A1AA] hover:text-white border border-[#27272A]"
+            aria-label="Toggle Navigation"
+          >
+            {isOpen ? <X size={18} /> : <Menu size={18} />}
+          </button>
         </div>
       </div>
 
-      {/* Mobile Menu Dropdown */}
+      {/* Mobile Drawer */}
       {isOpen && (
-        <div className="lg:hidden glass-panel border-b border-slate-800 px-4 pt-3 pb-6 mt-3 space-y-2 animate-in fade-in slide-in-from-top-4 duration-200">
-          <div className="grid grid-cols-2 gap-2">
+        <div className="md:hidden absolute top-[72px] left-0 right-0 bg-[#09090B]/98 border-b border-[#27272A] px-5 py-4 space-y-3 backdrop-blur-xl shadow-xl">
+          <div className="flex flex-col space-y-1">
             {navLinks.map((link) => (
               <a
                 key={link.name}
                 href={link.href}
                 onClick={(e) => handleNavClick(e, link.href)}
-                className={`px-3 py-2 rounded-lg text-sm font-medium ${
-                  activeSection === link.href.substring(1)
-                    ? 'bg-blue-600 text-white'
-                    : 'text-slate-300 hover:bg-slate-800'
-                }`}
+                className="px-3 py-2 rounded-lg text-sm font-mono text-[#A1A1AA] hover:text-white hover:bg-[#141418]"
               >
                 {link.name}
               </a>
             ))}
           </div>
 
-          <div className="pt-3 border-t border-slate-800 flex items-center justify-between gap-2">
+          <div className="pt-3 border-t border-[#27272A] flex items-center justify-between">
+            <button
+              onClick={resetLayout}
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono bg-[#141418] text-zinc-300 border border-[#27272A]"
+            >
+              <RotateCcw size={12} />
+              <span>Reset</span>
+            </button>
             <a
               href={api.resume.getDownloadUrl()}
               download
-              className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold bg-slate-800 text-slate-200"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono bg-[#141418] text-emerald-400 border border-[#27272A]"
             >
-              <Download size={14} className="text-cyan-400" />
-              <span>Download Resume</span>
+              <Download size={12} />
+              <span>Resume</span>
             </a>
             <Link
               to="/admin"
-              onClick={() => setIsOpen(false)}
-              className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold bg-blue-600 text-white"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono bg-[#141418] text-zinc-400 border border-[#27272A]"
             >
-              <Shield size={14} />
-              <span>Admin Portal</span>
+              <Shield size={12} />
+              <span>Admin</span>
             </Link>
           </div>
         </div>

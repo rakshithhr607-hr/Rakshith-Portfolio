@@ -14,20 +14,16 @@ import {
   ShieldCheck,
   LogOut,
   ExternalLink,
-  Sun,
-  Moon,
   Menu,
   X,
   CheckCircle2,
   AlertCircle,
-  Sparkles,
 } from 'lucide-react';
 
 import { useAuth } from '../context/AuthContext.jsx';
-import { useTheme } from '../context/ThemeContext.jsx';
 import { usePortfolio } from '../context/PortfolioContext.jsx';
 
-// Existing Phase 1 Admin Managers
+// Admin Managers
 import { DashboardOverview } from './DashboardOverview.jsx';
 import { ProfileManager } from './ProfileManager.jsx';
 import { SkillsManager } from './SkillsManager.jsx';
@@ -43,7 +39,6 @@ import { SecurityManager } from './SecurityManager.jsx';
 export const AdminLayout = () => {
   const navigate = useNavigate();
   const { admin, isAuthenticated, loading: authLoading, logout } = useAuth();
-  const { isDark, toggleTheme } = useTheme();
   const { profile } = usePortfolio();
 
   const [activeTab, setActiveTab] = useState('overview');
@@ -70,48 +65,48 @@ export const AdminLayout = () => {
   };
 
   const navItems = [
-    { id: 'overview', label: 'Dashboard', icon: <LayoutDashboard size={18} /> },
-    { id: 'profile', label: 'Profile & Bio', icon: <User size={18} /> },
-    { id: 'skills', label: 'Skills & Tech', icon: <Code2 size={18} /> },
-    { id: 'projects', label: 'Projects', icon: <FolderGit2 size={18} /> },
-    { id: 'education', label: 'Education', icon: <GraduationCap size={18} /> },
-    { id: 'experience', label: 'Experience', icon: <Briefcase size={18} /> },
-    { id: 'certifications', label: 'Certifications', icon: <Award size={18} /> },
-    { id: 'resume', label: 'Resume (PDF)', icon: <FileText size={18} /> },
-    { id: 'socials', label: 'Social Media', icon: <Share2 size={18} /> },
-    { id: 'messages', label: 'Inquiries & Inbox', icon: <Mail size={18} /> },
-    { id: 'security', label: 'Security & Access', icon: <ShieldCheck size={18} /> },
+    { id: 'overview', label: 'Dashboard', icon: <LayoutDashboard size={16} /> },
+    { id: 'profile', label: 'Profile & Bio', icon: <User size={16} /> },
+    { id: 'skills', label: 'Skills & Tech', icon: <Code2 size={16} /> },
+    { id: 'projects', label: 'Projects', icon: <FolderGit2 size={16} /> },
+    { id: 'education', label: 'Education', icon: <GraduationCap size={16} /> },
+    { id: 'experience', label: 'Experience', icon: <Briefcase size={16} /> },
+    { id: 'certifications', label: 'Certifications', icon: <Award size={16} /> },
+    { id: 'resume', label: 'Resume (PDF)', icon: <FileText size={16} /> },
+    { id: 'socials', label: 'Social Media', icon: <Share2 size={16} /> },
+    { id: 'messages', label: 'Inquiries & Inbox', icon: <Mail size={16} /> },
+    { id: 'security', label: 'Security & Access', icon: <ShieldCheck size={16} /> },
   ];
 
   if (authLoading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#030712] text-white">
+      <div className="min-h-screen flex items-center justify-center bg-[#09090B] text-white">
         <div className="flex flex-col items-center gap-3">
-          <div className="w-10 h-10 border-4 border-blue-500 border-t-transparent rounded-full animate-spin" />
-          <p className="text-xs font-mono text-slate-400">Verifying Admin Session...</p>
+          <div className="w-8 h-8 border-3 border-emerald-500/20 border-t-emerald-500 rounded-full animate-spin" />
+          <p className="text-xs font-mono text-zinc-400">Verifying Admin Session...</p>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-[#030712] text-slate-100 flex relative selection:bg-blue-600/30">
+    <div className="min-h-screen bg-[#09090B] text-[#F4F4F5] flex relative selection:bg-emerald-500/20 selection:text-emerald-300">
       {/* Toast Notification */}
       {toast && (
         <div className="fixed top-5 right-5 z-50 animate-in fade-in slide-in-from-top-4 duration-300">
           <div
-            className={`flex items-center gap-2.5 px-4 py-3 rounded-2xl shadow-2xl border backdrop-blur-xl ${
+            className={`flex items-center gap-2.5 px-4 py-2.5 rounded-xl shadow-2xl border backdrop-blur-xl ${
               toast.type === 'error'
                 ? 'bg-red-500/15 border-red-500/40 text-red-200'
                 : 'bg-emerald-500/15 border-emerald-500/40 text-emerald-200'
             }`}
           >
             {toast.type === 'error' ? (
-              <AlertCircle size={18} className="text-red-400 shrink-0" />
+              <AlertCircle size={16} className="text-red-400 shrink-0" />
             ) : (
-              <CheckCircle2 size={18} className="text-emerald-400 shrink-0" />
+              <CheckCircle2 size={16} className="text-emerald-400 shrink-0" />
             )}
-            <span className="text-xs font-semibold">{toast.message}</span>
+            <span className="text-xs font-mono font-medium">{toast.message}</span>
           </div>
         </div>
       )}
@@ -120,41 +115,41 @@ export const AdminLayout = () => {
       {sidebarOpen && (
         <div
           onClick={() => setSidebarOpen(false)}
-          className="fixed inset-0 bg-black/60 backdrop-blur-sm z-40 lg:hidden"
+          className="fixed inset-0 bg-black/70 backdrop-blur-sm z-40 lg:hidden"
         />
       )}
 
       {/* Sidebar Navigation */}
       <aside
-        className={`fixed lg:sticky top-0 left-0 h-screen w-72 glass-panel border-r border-slate-800/80 z-50 flex flex-col justify-between transition-transform duration-300 ${
+        className={`fixed lg:sticky top-0 left-0 h-screen w-64 bg-[#141418] border-r border-[#27272A] z-50 flex flex-col justify-between transition-transform duration-250 ${
           sidebarOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'
         }`}
       >
         <div>
           {/* Sidebar Header Brand */}
-          <div className="p-6 border-b border-slate-800/80 flex items-center justify-between">
-            <Link to="/" className="flex items-center gap-3 group">
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 via-indigo-600 to-cyan-400 flex items-center justify-center text-white font-mono font-bold shadow-lg shadow-blue-500/20 group-hover:scale-105 transition-transform">
+          <div className="p-5 border-b border-[#27272A] flex items-center justify-between">
+            <Link to="/" className="flex items-center gap-2.5 group">
+              <div className="w-8 h-8 rounded-lg bg-[#09090B] border border-[#27272A] flex items-center justify-center text-emerald-400 font-mono font-bold text-xs group-hover:border-emerald-500/40 transition-colors">
                 R
               </div>
               <div>
-                <h1 className="text-sm font-extrabold text-white group-hover:text-blue-400 transition-colors leading-tight">
+                <h1 className="text-xs font-heading font-bold text-[#F4F4F5] group-hover:text-emerald-400 transition-colors leading-tight">
                   {profile?.name || 'Rakshith H R'}
                 </h1>
-                <p className="text-[10px] text-cyan-400 font-mono tracking-wider">ADMIN PORTAL</p>
+                <p className="text-[10px] text-emerald-400 font-mono tracking-wider">ADMIN CONSOLE</p>
               </div>
             </Link>
 
             <button
               onClick={() => setSidebarOpen(false)}
-              className="p-1.5 rounded-lg text-slate-400 hover:text-white lg:hidden"
+              className="p-1 rounded-lg text-zinc-400 hover:text-white lg:hidden"
             >
-              <X size={18} />
+              <X size={16} />
             </button>
           </div>
 
           {/* Navigation Items List */}
-          <nav className="p-4 space-y-1 overflow-y-auto max-h-[calc(100vh-190px)]">
+          <nav className="p-3 space-y-1 overflow-y-auto max-h-[calc(100vh-170px)]">
             {navItems.map((item) => {
               const isActive = activeTab === item.id;
               return (
@@ -164,13 +159,15 @@ export const AdminLayout = () => {
                     setActiveTab(item.id);
                     setSidebarOpen(false);
                   }}
-                  className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold transition-all duration-200 text-left ${
+                  className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-mono transition-colors text-left ${
                     isActive
-                      ? 'bg-blue-600 text-white shadow-md shadow-blue-600/30'
-                      : 'text-slate-400 hover:text-white hover:bg-slate-800/60'
+                      ? 'bg-[#1C1C22] text-[#F4F4F5] border border-emerald-500/40 font-semibold'
+                      : 'text-[#A1A1AA] hover:text-[#F4F4F5] hover:bg-[#1C1C22]/50 border border-transparent'
                   }`}
                 >
-                  <span className={isActive ? 'text-white' : 'text-slate-400'}>{item.icon}</span>
+                  <span className={isActive ? 'text-emerald-400' : 'text-zinc-400'}>
+                    {item.icon}
+                  </span>
                   <span>{item.label}</span>
                 </button>
               );
@@ -178,122 +175,77 @@ export const AdminLayout = () => {
           </nav>
         </div>
 
-        {/* Sidebar Footer Admin Info & Logout */}
-        <div className="p-4 border-t border-slate-800/80 bg-slate-950/40 space-y-3">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2.5 overflow-hidden">
-              <div className="w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center text-cyan-400 font-mono text-xs font-bold shrink-0">
-                A
-              </div>
-              <div className="overflow-hidden">
-                <p className="text-xs font-bold text-white truncate">
-                  {admin?.name || 'Administrator'}
-                </p>
-                <p className="text-[10px] text-slate-400 font-mono truncate">
-                  {admin?.email || 'admin@rakshith.dev'}
-                </p>
-              </div>
-            </div>
+        {/* Sidebar Footer User Info & Logout */}
+        <div className="p-4 border-t border-[#27272A] space-y-2">
+          <div className="flex items-center justify-between text-xs font-mono text-zinc-400 px-1">
+            <span className="truncate max-w-[130px]">{admin?.email || 'admin@rakshith.dev'}</span>
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+          </div>
+
+          <div className="flex items-center gap-1.5">
+            <a
+              href="/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex-1 flex items-center justify-center gap-1.5 py-1.5 rounded-lg text-xs font-mono text-zinc-300 hover:text-white bg-[#09090B] border border-[#27272A] hover:border-zinc-600 transition-colors"
+            >
+              <ExternalLink size={12} />
+              <span>Live Site</span>
+            </a>
 
             <button
               onClick={handleLogout}
-              className="p-2 rounded-xl text-slate-400 hover:text-red-400 hover:bg-red-500/10 transition-colors"
+              className="p-1.5 rounded-lg text-red-400 hover:text-red-300 bg-[#09090B] border border-[#27272A] hover:border-red-500/40 transition-colors"
               title="Sign Out"
+              aria-label="Sign Out"
             >
-              <LogOut size={16} />
+              <LogOut size={14} />
             </button>
           </div>
         </div>
       </aside>
 
       {/* Main Content Area */}
-      <div className="flex-1 flex flex-col min-h-screen overflow-x-hidden">
+      <div className="flex-1 flex flex-col min-w-0">
         {/* Top Navbar */}
-        <header className="sticky top-0 z-30 glass-panel border-b border-slate-800/80 py-3.5 px-4 sm:px-8 flex items-center justify-between">
+        <header className="h-[64px] bg-[#141418] border-b border-[#27272A] px-5 sm:px-8 flex items-center justify-between sticky top-0 z-30">
           <div className="flex items-center gap-3">
             <button
               onClick={() => setSidebarOpen(true)}
-              className="p-2 rounded-xl bg-slate-800 text-slate-300 lg:hidden"
+              className="p-1.5 rounded-lg bg-[#09090B] text-zinc-400 hover:text-white border border-[#27272A] lg:hidden"
+              aria-label="Toggle menu"
             >
-              <Menu size={18} />
+              <Menu size={16} />
             </button>
-            <div>
-              <span className="text-[10px] font-mono text-cyan-400 uppercase tracking-wider">
-                Management Section
-              </span>
-              <h2 className="text-base font-extrabold text-white capitalize leading-tight">
-                {navItems.find((n) => n.id === activeTab)?.label || 'Dashboard'}
-              </h2>
-            </div>
+            <h2 className="text-sm sm:text-base font-heading font-bold text-[#F4F4F5] capitalize">
+              {navItems.find((n) => n.id === activeTab)?.label || 'Dashboard'}
+            </h2>
           </div>
 
-          <div className="flex items-center gap-3">
-            {/* View Live Portfolio Link */}
-            <Link
-              to="/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition-colors"
-            >
-              <span>View Portfolio</span>
-              <ExternalLink size={13} className="text-cyan-400" />
-            </Link>
-
-            {/* Theme Toggle */}
-            <button
-              onClick={toggleTheme}
-              className="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-cyan-400 border border-slate-700 transition-colors"
-              title="Toggle Theme"
-            >
-              {isDark ? <Sun size={16} /> : <Moon size={16} />}
-            </button>
-
-            {/* Logout Shortcut */}
-            <button
-              onClick={handleLogout}
-              className="hidden sm:inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-semibold bg-red-500/10 hover:bg-red-500/20 text-red-400 border border-red-500/30 transition-colors"
-            >
-              <LogOut size={13} />
-              <span>Logout</span>
-            </button>
+          <div className="flex items-center gap-2">
+            <span className="hidden sm:inline-block text-[11px] font-mono text-emerald-400 bg-emerald-500/10 px-2.5 py-0.5 rounded-full border border-emerald-500/20">
+              MongoDB Atlas Synced
+            </span>
           </div>
         </header>
 
-        {/* Tab Content Body */}
-        <main className="flex-1 p-4 sm:p-8 max-w-7xl w-full mx-auto">
+        {/* Dynamic Content Body */}
+        <main className="p-5 sm:p-8 flex-1 overflow-y-auto max-w-7xl w-full">
           {activeTab === 'overview' && (
             <DashboardOverview setActiveTab={setActiveTab} triggerToast={triggerToast} />
           )}
-
           {activeTab === 'profile' && <ProfileManager triggerToast={triggerToast} />}
-
           {activeTab === 'skills' && <SkillsManager triggerToast={triggerToast} />}
-
           {activeTab === 'projects' && <ProjectsManager triggerToast={triggerToast} />}
-
           {activeTab === 'education' && <EducationManager triggerToast={triggerToast} />}
-
           {activeTab === 'experience' && <ExperienceManager triggerToast={triggerToast} />}
-
           {activeTab === 'certifications' && (
             <CertificationsManager triggerToast={triggerToast} />
           )}
-
-          {activeTab === 'resume' && (
-            <ResumeManager triggerToast={triggerToast} />
-          )}
-
-          {activeTab === 'socials' && (
-            <SocialLinksManager triggerToast={triggerToast} />
-          )}
-
-          {activeTab === 'messages' && (
-            <MessagesManager triggerToast={triggerToast} />
-          )}
-
-          {activeTab === 'security' && (
-            <SecurityManager triggerToast={triggerToast} />
-          )}
+          {activeTab === 'resume' && <ResumeManager triggerToast={triggerToast} />}
+          {activeTab === 'socials' && <SocialLinksManager triggerToast={triggerToast} />}
+          {activeTab === 'messages' && <MessagesManager triggerToast={triggerToast} />}
+          {activeTab === 'security' && <SecurityManager triggerToast={triggerToast} />}
         </main>
       </div>
     </div>

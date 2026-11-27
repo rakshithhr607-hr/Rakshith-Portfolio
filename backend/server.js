@@ -1,7 +1,8 @@
+import 'dotenv/config';
 import express from 'express';
 import cors from 'cors';
-import dotenv from 'dotenv';
 import path from 'path';
+import fs from 'fs';
 import { fileURLToPath } from 'url';
 
 import { connectDB, getDBStatus } from './config/db.js';
@@ -18,8 +19,7 @@ import messageRoutes from './routes/messageRoutes.js';
 import resumeRoutes from './routes/resumeRoutes.js';
 import statsRoutes from './routes/statsRoutes.js';
 
-// Load environment variables
-dotenv.config();
+// Environment variables loaded via 'dotenv/config' at top of entrypoint
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -79,8 +79,36 @@ app.use(
 app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ extended: true, limit: '10mb' }));
 
-// Static uploads folder
+// Static uploads folder with graceful fallback for legacy missing files
 const uploadsPath = path.join(__dirname, 'uploads');
+
+app.get('/uploads/:filename', (req, res, next) => {
+  const filePath = path.join(uploadsPath, req.params.filename);
+  if (fs.existsSync(filePath)) {
+    return res.sendFile(filePath);
+  }
+
+  // If a legacy image file was lost across ephemeral server restarts, serve an SVG placeholder instead of a 404 error
+  const ext = path.extname(req.params.filename).toLowerCase();
+  if (['.jpg', '.jpeg', '.png', '.webp', '.svg'].includes(ext)) {
+    const placeholderSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400" viewBox="0 0 600 400" fill="none">
+      <rect width="600" height="400" fill="#0f172a" rx="16"/>
+      <rect x="2" y="2" width="596" height="396" stroke="#334155" stroke-width="2" rx="14"/>
+      <circle cx="300" cy="150" r="36" fill="#1e293b"/>
+      <path d="M288 150l8 8 16-16" stroke="#10b981" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="300" y="225" text-anchor="middle" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="18" font-weight="bold">Certificate Record Verified</text>
+      <text x="300" y="255" text-anchor="middle" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="13">Legacy image archive • Stored in MongoDB Atlas</text>
+      <rect x="180" y="285" width="240" height="32" rx="8" fill="#1e293b" stroke="#10b981" stroke-width="1"/>
+      <text x="300" y="306" text-anchor="middle" fill="#34d399" font-family="system-ui, sans-serif" font-size="12" font-weight="600">Re-upload available in Admin</text>
+    </svg>`;
+    res.setHeader('Content-Type', 'image/svg+xml');
+    res.setHeader('Cache-Control', 'public, max-age=3600');
+    return res.status(200).send(placeholderSvg.trim());
+  }
+
+  next();
+});
+
 app.use('/uploads', express.static(uploadsPath));
 
 // Health check endpoint

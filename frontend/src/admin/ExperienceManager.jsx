@@ -150,7 +150,7 @@ export const ExperienceManager = ({ triggerToast }) => {
 
         <button
           onClick={openAddModal}
-          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-white bg-blue-600 hover:bg-blue-500 shadow-md shadow-blue-600/30 transition-all hover:scale-[1.02]"
+          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-black bg-emerald-500 hover:bg-emerald-400 font-semibold shadow-md shadow-emerald-500/20 transition-all hover:scale-[1.02]"
         >
           <Plus size={16} />
           <span>Add Internship / Role</span>
@@ -162,7 +162,7 @@ export const ExperienceManager = ({ triggerToast }) => {
         {experience.map((item) => (
           <div
             key={item._id || item.role}
-            className="glass-card p-6 rounded-2xl flex flex-col sm:flex-row sm:items-start justify-between gap-6 border border-slate-800"
+            className="bg-[#141418] border border-[#27272A] p-6 rounded-2xl flex flex-col sm:flex-row sm:items-start justify-between gap-6 border border-[#27272A]"
           >
             <div className="space-y-2 flex-1">
               <div className="flex flex-wrap items-center gap-2">
@@ -189,7 +189,7 @@ export const ExperienceManager = ({ triggerToast }) => {
                   <ul className="text-xs text-slate-400 space-y-1">
                     {item.achievements.map((ach, idx) => (
                       <li key={idx} className="flex items-center gap-1.5">
-                        <CheckCircle size={12} className="text-cyan-400 shrink-0" />
+                        <CheckCircle size={12} className="text-emerald-300 shrink-0" />
                         <span>{ach}</span>
                       </li>
                     ))}
@@ -203,7 +203,7 @@ export const ExperienceManager = ({ triggerToast }) => {
                   {item.technologies.map((t, idx) => (
                     <span
                       key={idx}
-                      className="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-800 text-slate-300 border border-slate-700/80"
+                      className="px-2 py-0.5 rounded text-[11px] font-mono bg-[#141418] text-slate-300 border border-[#27272A]/80"
                     >
                       {t}
                     </span>
@@ -216,7 +216,7 @@ export const ExperienceManager = ({ triggerToast }) => {
             <div className="flex sm:flex-col items-center gap-2 shrink-0">
               <button
                 onClick={() => openEditModal(item)}
-                className="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition-colors"
+                className="p-2 rounded-xl bg-[#141418] hover:bg-slate-700 text-slate-300 hover:text-white transition-colors"
                 title="Edit role"
               >
                 <Pencil size={16} />
@@ -224,7 +224,7 @@ export const ExperienceManager = ({ triggerToast }) => {
               <button
                 onClick={() => handleDelete(item._id, item.role, item.company)}
                 disabled={deletingId === item._id}
-                className="p-2 rounded-xl bg-slate-800 hover:bg-red-500/20 text-slate-400 hover:text-red-400 transition-colors disabled:opacity-50"
+                className="p-2 rounded-xl bg-[#141418] hover:bg-red-500/20 text-slate-400 hover:text-red-400 transition-colors disabled:opacity-50"
                 title="Delete role"
               >
                 {deletingId === item._id ? (
@@ -241,14 +241,14 @@ export const ExperienceManager = ({ triggerToast }) => {
       {/* Add / Edit Modal */}
       {isModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm animate-in fade-in duration-200 overflow-y-auto">
-          <div className="glass-card w-full max-w-xl p-6 sm:p-8 rounded-3xl border border-slate-700 shadow-2xl relative my-8">
+          <div className="bg-[#141418] border border-[#27272A] w-full max-w-xl p-6 sm:p-8 rounded-3xl border border-[#27272A] shadow-2xl relative my-8">
             <div className="flex items-center justify-between mb-5">
               <h3 className="text-xl font-bold text-white">
                 {editingItem ? 'Edit Internship/Role' : 'Add Internship/Role'}
               </h3>
               <button
                 onClick={closeModal}
-                className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800"
+                className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-[#141418]"
               >
                 <X size={20} />
               </button>
@@ -265,7 +265,7 @@ export const ExperienceManager = ({ triggerToast }) => {
                     value={formData.role}
                     onChange={(e) => setFormData({ ...formData, role: e.target.value })}
                     placeholder="e.g. Full Stack Web Development Intern"
-                    className="w-full px-4 py-2.5 rounded-xl glass-input text-sm"
+                    className="w-full px-4 py-2.5 rounded-xl bg-[#09090B] border border-[#27272A] text-zinc-100 focus:border-emerald-500 text-sm"
                     required
                   />
                 </div>
@@ -279,7 +279,7 @@ export const ExperienceManager = ({ triggerToast }) => {
                     value={formData.company}
                     onChange={(e) => setFormData({ ...formData, company: e.target.value })}
                     placeholder="e.g. TechSolutions Innovations"
-                    className="w-full px-4 py-2.5 rounded-xl glass-input text-sm"
+                    className="w-full px-4 py-2.5 rounded-xl bg-[#09090B] border border-[#27272A] text-zinc-100 focus:border-emerald-500 text-sm"
                     required
                   />
                 </div>
@@ -293,7 +293,7 @@ export const ExperienceManager = ({ triggerToast }) => {
                     value={formData.duration}
                     onChange={(e) => setFormData({ ...formData, duration: e.target.value })}
                     placeholder="e.g. 3 Months (June 2024 - August 2024)"
-                    className="w-full px-4 py-2.5 rounded-xl glass-input text-sm"
+                    className="w-full px-4 py-2.5 rounded-xl bg-[#09090B] border border-[#27272A] text-zinc-100 focus:border-emerald-500 text-sm"
                     required
                   />
                 </div>
@@ -305,7 +305,7 @@ export const ExperienceManager = ({ triggerToast }) => {
                     value={formData.location}
                     onChange={(e) => setFormData({ ...formData, location: e.target.value })}
                     placeholder="e.g. Remote / Bangalore"
-                    className="w-full px-4 py-2.5 rounded-xl glass-input text-sm"
+                    className="w-full px-4 py-2.5 rounded-xl bg-[#09090B] border border-[#27272A] text-zinc-100 focus:border-emerald-500 text-sm"
                   />
                 </div>
               </div>
@@ -317,7 +317,7 @@ export const ExperienceManager = ({ triggerToast }) => {
                   value={formData.description}
                   onChange={(e) => setFormData({ ...formData, description: e.target.value })}
                   placeholder="Overview of responsibilities and core focus..."
-                  className="w-full px-4 py-2.5 rounded-xl glass-input text-sm resize-none"
+                  className="w-full px-4 py-2.5 rounded-xl bg-[#09090B] border border-[#27272A] text-zinc-100 focus:border-emerald-500 text-sm resize-none"
                 />
               </div>
 
@@ -330,7 +330,7 @@ export const ExperienceManager = ({ triggerToast }) => {
                   value={formData.achievements}
                   onChange={(e) => setFormData({ ...formData, achievements: e.target.value })}
                   placeholder="Developed responsive React components&#10;Implemented secure JWT authentication"
-                  className="w-full px-4 py-2.5 rounded-xl glass-input text-sm"
+                  className="w-full px-4 py-2.5 rounded-xl bg-[#09090B] border border-[#27272A] text-zinc-100 focus:border-emerald-500 text-sm"
                 />
               </div>
 
@@ -343,7 +343,7 @@ export const ExperienceManager = ({ triggerToast }) => {
                   value={formData.technologies}
                   onChange={(e) => setFormData({ ...formData, technologies: e.target.value })}
                   placeholder="React.js, Node.js, Express, MongoDB, Git"
-                  className="w-full px-4 py-2.5 rounded-xl glass-input text-sm"
+                  className="w-full px-4 py-2.5 rounded-xl bg-[#09090B] border border-[#27272A] text-zinc-100 focus:border-emerald-500 text-sm"
                 />
               </div>
 
@@ -356,11 +356,11 @@ export const ExperienceManager = ({ triggerToast }) => {
                   value={formData.certificateUrl}
                   onChange={(e) => setFormData({ ...formData, certificateUrl: e.target.value })}
                   placeholder="Link or path to certificate"
-                  className="w-full px-4 py-2.5 rounded-xl glass-input text-sm"
+                  className="w-full px-4 py-2.5 rounded-xl bg-[#09090B] border border-[#27272A] text-zinc-100 focus:border-emerald-500 text-sm"
                 />
               </div>
 
-              <div className="pt-4 border-t border-slate-800 flex items-center justify-end gap-3">
+              <div className="pt-4 border-t border-[#27272A] flex items-center justify-end gap-3">
                 <button
                   type="button"
                   onClick={closeModal}
@@ -371,7 +371,7 @@ export const ExperienceManager = ({ triggerToast }) => {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl text-xs font-semibold text-white bg-blue-600 hover:bg-blue-500 shadow-md transition-all disabled:opacity-50"
+                  className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl text-xs font-semibold text-black bg-emerald-500 hover:bg-emerald-400 font-semibold shadow-md transition-all disabled:opacity-50"
                 >
                   {loading ? (
                     <Loader2 size={16} className="animate-spin" />

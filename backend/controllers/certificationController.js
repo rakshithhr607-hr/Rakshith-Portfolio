@@ -1,8 +1,36 @@
+import fs from 'fs';
 import mongoose from 'mongoose';
 import Certification from '../models/Certification.js';
+import cloudinary, { configureCloudinary } from '../config/cloudinary.js';
 import { getStore, saveStore, generateId } from '../config/fallbackStore.js';
 
 const isMongoActive = () => mongoose.connection.readyState === 1;
+
+export const getCloudinaryPublicId = (imageUrl) => {
+  if (!imageUrl || typeof imageUrl !== 'string') return null;
+  if (!imageUrl.includes('res.cloudinary.com')) return null;
+
+  try {
+    const uploadIndex = imageUrl.indexOf('/upload/');
+    if (uploadIndex === -1) return null;
+    let pathAfterUpload = imageUrl.substring(uploadIndex + 8);
+    // Strip version prefix (e.g. v1234567890/)
+    pathAfterUpload = pathAfterUpload.replace(/^v\d+\//, '');
+    // Strip query parameters
+    const queryIndex = pathAfterUpload.indexOf('?');
+    if (queryIndex !== -1) {
+      pathAfterUpload = pathAfterUpload.substring(0, queryIndex);
+    }
+    // Strip file extension
+    const lastDotIndex = pathAfterUpload.lastIndexOf('.');
+    if (lastDotIndex !== -1) {
+      pathAfterUpload = pathAfterUpload.substring(0, lastDotIndex);
+    }
+    return decodeURIComponent(pathAfterUpload);
+  } catch (err) {
+    return null;
+  }
+};
 
 export const defaultCertificationsList = [
   {
@@ -60,8 +88,18 @@ export const getCertifications = async (req, res) => {
 
 export const createCertification = async (req, res) => {
   try {
-    const { title, issuer, issueDate, expiryDate, credentialId, credentialUrl, certificateImage, skillsCovered, order } =
-      req.body;
+    const {
+      title,
+      issuer,
+      issueDate,
+      expiryDate,
+      credentialId,
+      credentialUrl,
+      certificateImage,
+      certificateImagePublicId,
+      skillsCovered,
+      order,
+    } = req.body;
 
     if (!title || !issuer) {
       return res.status(400).json({ success: false, message: 'Title and issuer are required' });
@@ -73,6 +111,8 @@ export const createCertification = async (req, res) => {
       ? skillsCovered.split(',').map((s) => s.trim()).filter(Boolean)
       : [];
 
+    const publicId = certificateImagePublicId || getCloudinaryPublicId(certificateImage) || '';
+
     if (isMongoActive()) {
       const item = await Certification.create({
         title,
@@ -82,6 +122,7 @@ export const createCertification = async (req, res) => {
         credentialId: credentialId || '',
         credentialUrl: credentialUrl || '',
         certificateImage: certificateImage || '',
+        certificateImagePublicId: publicId,
         skillsCovered: skillsArr,
         order: Number(order) || 0,
       });
@@ -97,6 +138,7 @@ export const createCertification = async (req, res) => {
         credentialId: credentialId || '',
         credentialUrl: credentialUrl || '',
         certificateImage: certificateImage || '',
+        certificateImagePublicId: publicId,
         skillsCovered: skillsArr,
         order: Number(order) || store.certifications.length + 1,
         createdAt: new Date().toISOString(),
@@ -117,14 +159,50 @@ export const updateCertification = async (req, res) => {
       payload.skillsCovered = payload.skillsCovered.split(',').map((s) => s.trim()).filter(Boolean);
     }
 
+    if (payload.certificateImage && !payload.certificateImagePublicId) {
+      payload.certificateImagePublicId = getCloudinaryPublicId(payload.certificateImage) || '';
+    }
+
     if (isMongoActive()) {
+      const existing = await Certification.findById(req.params.id);
+      if (!existing) return res.status(404).json({ success: false, message: 'Certification not found' });
+
+      // If certificateImage changed and old image was on Cloudinary, remove old asset
+      if (
+        payload.certificateImage !== undefined &&
+        payload.certificateImage !== existing.certificateImage
+      ) {
+        const oldPublicId = existing.certificateImagePublicId || getCloudinaryPublicId(existing.certificateImage);
+        if (oldPublicId) {
+          try {
+            await cloudinary.uploader.destroy(oldPublicId);
+          } catch (cldErr) {
+            console.warn('Failed to delete old Cloudinary image on update:', cldErr.message);
+          }
+        }
+      }
+
       const updated = await Certification.findByIdAndUpdate(req.params.id, payload, { new: true });
-      if (!updated) return res.status(404).json({ success: false, message: 'Certification not found' });
       return res.status(200).json({ success: true, message: 'Certification updated successfully', data: updated });
     } else {
       const store = getStore();
       const idx = store.certifications.findIndex((c) => c._id === req.params.id);
       if (idx === -1) return res.status(404).json({ success: false, message: 'Certification not found' });
+
+      const existing = store.certifications[idx];
+      if (
+        payload.certificateImage !== undefined &&
+        payload.certificateImage !== existing.certificateImage
+      ) {
+        const oldPublicId = existing.certificateImagePublicId || getCloudinaryPublicId(existing.certificateImage);
+        if (oldPublicId) {
+          try {
+            await cloudinary.uploader.destroy(oldPublicId);
+          } catch (cldErr) {
+            console.warn('Failed to delete old Cloudinary image on update:', cldErr.message);
+          }
+        }
+      }
 
       store.certifications[idx] = { ...store.certifications[idx], ...payload };
       saveStore(store);
@@ -141,27 +219,115 @@ export const updateCertification = async (req, res) => {
 
 export const deleteCertification = async (req, res) => {
   try {
+    let certToDelete = null;
+
     if (isMongoActive()) {
-      const deleted = await Certification.findByIdAndDelete(req.params.id);
-      if (!deleted) return res.status(404).json({ success: false, message: 'Certification not found' });
-      return res.status(200).json({ success: true, message: 'Certification deleted successfully', id: req.params.id });
+      certToDelete = await Certification.findById(req.params.id);
+      if (!certToDelete) return res.status(404).json({ success: false, message: 'Certification not found' });
+      await Certification.findByIdAndDelete(req.params.id);
     } else {
       const store = getStore();
-      store.certifications = store.certifications.filter((c) => c._id !== req.params.id);
+      const idx = store.certifications.findIndex((c) => c._id === req.params.id);
+      if (idx === -1) return res.status(404).json({ success: false, message: 'Certification not found' });
+      certToDelete = store.certifications[idx];
+      store.certifications.splice(idx, 1);
       saveStore(store);
-      return res.status(200).json({ success: true, message: 'Certification deleted successfully', id: req.params.id });
     }
+
+    // Safely delete associated image from Cloudinary if present
+    if (certToDelete) {
+      const publicId =
+        certToDelete.certificateImagePublicId || getCloudinaryPublicId(certToDelete.certificateImage);
+      if (publicId) {
+        try {
+          await cloudinary.uploader.destroy(publicId);
+          console.log(`Successfully destroyed Cloudinary image for deleted cert: ${publicId}`);
+        } catch (cldErr) {
+          console.warn('Failed to delete image from Cloudinary during certificate deletion:', cldErr.message);
+        }
+      }
+    }
+
+    return res.status(200).json({
+      success: true,
+      message: 'Certification and associated assets deleted successfully',
+      id: req.params.id,
+    });
   } catch (error) {
     res.status(500).json({ success: false, message: error.message });
   }
 };
 
 export const uploadCertificateImage = async (req, res) => {
+  let tempFilePath = null;
   try {
-    if (!req.file) return res.status(400).json({ success: false, message: 'No file uploaded' });
-    const imageUrl = `/uploads/${req.file.filename}`;
-    res.status(200).json({ success: true, message: 'Certificate image uploaded successfully', imageUrl });
+    if (!req.file) {
+      return res.status(400).json({ success: false, message: 'No image file uploaded' });
+    }
+    tempFilePath = req.file.path;
+
+    const hasCloudinary = Boolean(
+      (process.env.CLOUDINARY_CLOUD_NAME && process.env.CLOUDINARY_API_KEY && process.env.CLOUDINARY_API_SECRET) ||
+      process.env.CLOUDINARY_URL
+    );
+
+    if (hasCloudinary) {
+      configureCloudinary();
+      // Upload directly to Cloudinary under 'certificates' directory
+      const uploadResult = await cloudinary.uploader.upload(tempFilePath, {
+        folder: 'certificates',
+        resource_type: 'image',
+      });
+
+      // Clean up temporary local file so Render's local uploads directory is not depended on
+      if (tempFilePath && fs.existsSync(tempFilePath)) {
+        try {
+          fs.unlinkSync(tempFilePath);
+        } catch (err) {
+          console.warn('Failed to clean up temporary upload file:', err.message);
+        }
+      }
+
+      return res.status(200).json({
+        success: true,
+        message: 'Certificate image uploaded successfully to Cloudinary',
+        imageUrl: uploadResult.secure_url,
+        publicId: uploadResult.public_id,
+      });
+    }
+
+    // In production, require Cloudinary so permanent storage is guaranteed
+    if (process.env.NODE_ENV === 'production') {
+      if (tempFilePath && fs.existsSync(tempFilePath)) {
+        try { fs.unlinkSync(tempFilePath); } catch (e) {}
+      }
+      return res.status(500).json({
+        success: false,
+        message:
+          'Cloudinary is not configured in production. Please set CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY, and CLOUDINARY_API_SECRET.',
+      });
+    }
+
+    // In local development, if Cloudinary API credentials are not yet configured in backend/.env,
+    // preserve the file in local uploads/ so local development and testing proceed seamlessly
+    const relativeUrl = `/uploads/${req.file.filename}`;
+    console.log(`[DEV NOTICE] Cloudinary credentials not detected in .env; saving image locally for dev: ${relativeUrl}`);
+    return res.status(200).json({
+      success: true,
+      message: 'Certificate image uploaded locally for development (Configure CLOUDINARY_API_KEY & CLOUDINARY_API_SECRET in backend/.env for Cloudinary storage)',
+      imageUrl: relativeUrl,
+      publicId: '',
+    });
   } catch (error) {
-    res.status(500).json({ success: false, message: error.message });
+    console.error('Error uploading certificate image:', error);
+    if (tempFilePath && fs.existsSync(tempFilePath)) {
+      try {
+        fs.unlinkSync(tempFilePath);
+      } catch (err) {}
+    }
+    return res.status(500).json({
+      success: false,
+      message: error.message || 'Failed to upload certificate image',
+    });
   }
 };

@@ -134,14 +134,14 @@ export const ProfileManager = ({ triggerToast }) => {
 
       <form onSubmit={handleSubmit} className="space-y-6">
         {/* Profile Picture Upload Card */}
-        <div className="glass-card p-6 sm:p-8 rounded-3xl space-y-4">
+        <div className="bg-[#141418] border border-[#27272A] p-6 sm:p-8 rounded-3xl space-y-4">
           <h3 className="text-base font-bold text-white flex items-center gap-2">
-            <ImageIcon size={18} className="text-cyan-400" />
+            <ImageIcon size={18} className="text-emerald-300" />
             <span>Profile Picture</span>
           </h3>
 
           <div className="flex flex-col sm:flex-row items-center gap-6">
-            <div className="w-28 h-28 rounded-full overflow-hidden border-2 border-slate-700 bg-slate-900 flex items-center justify-center shrink-0">
+            <div className="w-28 h-28 rounded-full overflow-hidden border-2 border-[#27272A] bg-[#09090B] flex items-center justify-center shrink-0">
               {imagePreview ? (
                 <img
                   src={imagePreview}
@@ -164,7 +164,7 @@ export const ProfileManager = ({ triggerToast }) => {
               <div className="flex flex-wrap items-center justify-center sm:justify-start gap-3">
                 <label
                   htmlFor="avatar-upload"
-                  className="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 cursor-pointer transition-colors"
+                  className="px-4 py-2 rounded-xl text-xs font-semibold bg-[#141418] hover:bg-slate-700 text-slate-200 border border-[#27272A] cursor-pointer transition-colors"
                 >
                   Choose New Photo
                 </label>
@@ -173,7 +173,7 @@ export const ProfileManager = ({ triggerToast }) => {
                     type="button"
                     onClick={handleUploadImage}
                     disabled={uploadingImage}
-                    className="px-4 py-2 rounded-xl text-xs font-semibold bg-blue-600 hover:bg-blue-500 text-white transition-colors flex items-center gap-1.5"
+                    className="px-4 py-2 rounded-xl text-xs font-semibold bg-emerald-500 hover:bg-emerald-400 text-black font-semibold text-white transition-colors flex items-center gap-1.5"
                   >
                     {uploadingImage ? (
                       <Loader2 size={14} className="animate-spin" />
@@ -192,7 +192,7 @@ export const ProfileManager = ({ triggerToast }) => {
         </div>
 
         {/* Basic Personal Information */}
-        <div className="glass-card p-6 sm:p-8 rounded-3xl space-y-5">
+        <div className="bg-[#141418] border border-[#27272A] p-6 sm:p-8 rounded-3xl space-y-5">
           <h3 className="text-base font-bold text-white">Basic Information</h3>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -206,7 +206,7 @@ export const ProfileManager = ({ triggerToast }) => {
                 value={formData.name}
                 onChange={handleChange}
                 placeholder="Rakshith H R"
-                className="w-full px-4 py-2.5 rounded-xl glass-input text-sm"
+                className="w-full px-4 py-2.5 rounded-xl bg-[#09090B] border border-[#27272A] text-zinc-100 focus:border-emerald-500 text-sm"
                 required
               />
             </div>
@@ -221,7 +221,7 @@ export const ProfileManager = ({ triggerToast }) => {
                 value={formData.title}
                 onChange={handleChange}
                 placeholder="Full Stack Developer & Engineering Student"
-                className="w-full px-4 py-2.5 rounded-xl glass-input text-sm"
+                className="w-full px-4 py-2.5 rounded-xl bg-[#09090B] border border-[#27272A] text-zinc-100 focus:border-emerald-500 text-sm"
                 required
               />
             </div>
@@ -237,7 +237,7 @@ export const ProfileManager = ({ triggerToast }) => {
               value={formData.typingRoles}
               onChange={handleChange}
               placeholder="Full Stack Developer, Software Developer, Engineering Student, Problem Solver"
-              className="w-full px-4 py-2.5 rounded-xl glass-input text-sm"
+              className="w-full px-4 py-2.5 rounded-xl bg-[#09090B] border border-[#27272A] text-zinc-100 focus:border-emerald-500 text-sm"
             />
             <p className="text-[11px] text-slate-400 font-mono mt-1">
               These will cycle through the animated typing effect in the hero header.
@@ -254,7 +254,7 @@ export const ProfileManager = ({ triggerToast }) => {
               value={formData.intro}
               onChange={handleChange}
               placeholder="Short paragraph shown in hero section..."
-              className="w-full px-4 py-2.5 rounded-xl glass-input text-sm resize-none"
+              className="w-full px-4 py-2.5 rounded-xl bg-[#09090B] border border-[#27272A] text-zinc-100 focus:border-emerald-500 text-sm resize-none"
             />
           </div>
 
@@ -268,13 +268,13 @@ export const ProfileManager = ({ triggerToast }) => {
               value={formData.about}
               onChange={handleChange}
               placeholder="Full personal background, academic focus, and career vision..."
-              className="w-full px-4 py-2.5 rounded-xl glass-input text-sm"
+              className="w-full px-4 py-2.5 rounded-xl bg-[#09090B] border border-[#27272A] text-zinc-100 focus:border-emerald-500 text-sm"
             />
           </div>
         </div>
 
         {/* Contact & Location Details */}
-        <div className="glass-card p-6 sm:p-8 rounded-3xl space-y-5">
+        <div className="bg-[#141418] border border-[#27272A] p-6 sm:p-8 rounded-3xl space-y-5">
           <h3 className="text-base font-bold text-white">Contact & Location</h3>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -287,7 +287,7 @@ export const ProfileManager = ({ triggerToast }) => {
                 name="email"
                 value={formData.email}
                 onChange={handleChange}
-                className="w-full px-4 py-2.5 rounded-xl glass-input text-sm"
+                className="w-full px-4 py-2.5 rounded-xl bg-[#09090B] border border-[#27272A] text-zinc-100 focus:border-emerald-500 text-sm"
               />
             </div>
 
@@ -300,7 +300,7 @@ export const ProfileManager = ({ triggerToast }) => {
                 name="phone"
                 value={formData.phone}
                 onChange={handleChange}
-                className="w-full px-4 py-2.5 rounded-xl glass-input text-sm"
+                className="w-full px-4 py-2.5 rounded-xl bg-[#09090B] border border-[#27272A] text-zinc-100 focus:border-emerald-500 text-sm"
               />
             </div>
 
@@ -314,7 +314,7 @@ export const ProfileManager = ({ triggerToast }) => {
                 value={formData.location}
                 onChange={handleChange}
                 placeholder="Mangalore, Karnataka, India"
-                className="w-full px-4 py-2.5 rounded-xl glass-input text-sm"
+                className="w-full px-4 py-2.5 rounded-xl bg-[#09090B] border border-[#27272A] text-zinc-100 focus:border-emerald-500 text-sm"
               />
             </div>
           </div>
@@ -329,7 +329,7 @@ export const ProfileManager = ({ triggerToast }) => {
               value={formData.careerInterests}
               onChange={handleChange}
               placeholder="Full Stack Web Development, Distributed Systems, AI, Open Source"
-              className="w-full px-4 py-2.5 rounded-xl glass-input text-sm"
+              className="w-full px-4 py-2.5 rounded-xl bg-[#09090B] border border-[#27272A] text-zinc-100 focus:border-emerald-500 text-sm"
             />
           </div>
         </div>
@@ -339,7 +339,7 @@ export const ProfileManager = ({ triggerToast }) => {
           <button
             type="submit"
             disabled={saving}
-            className="inline-flex items-center gap-2 px-8 py-3.5 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 shadow-lg shadow-blue-500/25 transition-all disabled:opacity-70"
+            className="inline-flex items-center gap-2 px-8 py-3.5 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-blue-500 hover:to-indigo-500 shadow-lg shadow-blue-500/25 transition-all disabled:opacity-70"
           >
             {saving ? (
               <>

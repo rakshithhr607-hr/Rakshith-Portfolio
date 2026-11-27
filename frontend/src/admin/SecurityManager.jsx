@@ -113,9 +113,9 @@ export const SecurityManager = ({ triggerToast }) => {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         {/* Left Column: Change Password Form */}
         <div className="lg:col-span-7">
-          <div className="glass-card p-6 sm:p-8 rounded-3xl border border-slate-800 space-y-6">
-            <div className="flex items-center gap-3 pb-2 border-b border-slate-800">
-              <div className="p-2.5 rounded-xl bg-cyan-500/10 text-cyan-400">
+          <div className="bg-[#141418] border border-[#27272A] p-6 sm:p-8 rounded-3xl border border-[#27272A] space-y-6">
+            <div className="flex items-center gap-3 pb-2 border-b border-[#27272A]">
+              <div className="p-2.5 rounded-xl bg-emerald-500/10 text-emerald-300">
                 <Key size={20} />
               </div>
               <div>
@@ -144,7 +144,7 @@ export const SecurityManager = ({ triggerToast }) => {
                       if (errors.currentPassword) setErrors({ ...errors, currentPassword: '' });
                     }}
                     placeholder="Enter current password"
-                    className={`w-full pl-10 pr-11 py-2.5 rounded-xl glass-input text-sm ${
+                    className={`w-full pl-10 pr-11 py-2.5 rounded-xl bg-[#09090B] border border-[#27272A] text-zinc-100 focus:border-emerald-500 text-sm ${
                       errors.currentPassword ? 'border-red-500 ring-1 ring-red-500' : ''
                     }`}
                     required
@@ -179,7 +179,7 @@ export const SecurityManager = ({ triggerToast }) => {
                       if (errors.newPassword) setErrors({ ...errors, newPassword: '' });
                     }}
                     placeholder="Enter new strong password"
-                    className={`w-full pl-10 pr-11 py-2.5 rounded-xl glass-input text-sm ${
+                    className={`w-full pl-10 pr-11 py-2.5 rounded-xl bg-[#09090B] border border-[#27272A] text-zinc-100 focus:border-emerald-500 text-sm ${
                       errors.newPassword ? 'border-red-500 ring-1 ring-red-500' : ''
                     }`}
                     required
@@ -208,14 +208,14 @@ export const SecurityManager = ({ triggerToast }) => {
                             : strength.score === 2
                             ? 'text-amber-400'
                             : strength.score === 3
-                            ? 'text-cyan-400'
+                            ? 'text-emerald-300'
                             : 'text-emerald-400'
                         }`}
                       >
                         {strength.label}
                       </span>
                     </div>
-                    <div className="w-full h-1.5 rounded-full bg-slate-800 overflow-hidden">
+                    <div className="w-full h-1.5 rounded-full bg-[#141418] overflow-hidden">
                       <div
                         className={`h-full transition-all duration-300 ${strength.color}`}
                         style={{ width: strength.width }}
@@ -242,7 +242,7 @@ export const SecurityManager = ({ triggerToast }) => {
                       if (errors.confirmPassword) setErrors({ ...errors, confirmPassword: '' });
                     }}
                     placeholder="Repeat new password"
-                    className={`w-full pl-10 pr-11 py-2.5 rounded-xl glass-input text-sm ${
+                    className={`w-full pl-10 pr-11 py-2.5 rounded-xl bg-[#09090B] border border-[#27272A] text-zinc-100 focus:border-emerald-500 text-sm ${
                       errors.confirmPassword ? 'border-red-500 ring-1 ring-red-500' : ''
                     }`}
                     required
@@ -265,7 +265,7 @@ export const SecurityManager = ({ triggerToast }) => {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 shadow-lg shadow-blue-500/25 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-blue-500 hover:to-indigo-500 shadow-lg shadow-blue-500/25 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   {loading ? (
                     <>
@@ -287,24 +287,24 @@ export const SecurityManager = ({ triggerToast }) => {
         {/* Right Column: Security Auditing & Guidelines */}
         <div className="lg:col-span-5 space-y-6">
           {/* Active Admin Session Card */}
-          <div className="glass-card p-6 rounded-3xl border border-slate-800 space-y-4">
+          <div className="bg-[#141418] border border-[#27272A] p-6 rounded-3xl border border-[#27272A] space-y-4">
             <h4 className="text-sm font-bold text-white flex items-center gap-2">
-              <UserCheck size={18} className="text-cyan-400" />
+              <UserCheck size={18} className="text-emerald-300" />
               <span>Current Session Details</span>
             </h4>
 
             <div className="space-y-2.5 text-xs">
-              <div className="flex items-center justify-between py-1.5 border-b border-slate-800/80">
+              <div className="flex items-center justify-between py-1.5 border-b border-[#27272A]/80">
                 <span className="text-slate-400 font-mono">Admin Name</span>
                 <span className="font-semibold text-white">{admin?.name || 'Rakshith H R'}</span>
               </div>
-              <div className="flex items-center justify-between py-1.5 border-b border-slate-800/80">
+              <div className="flex items-center justify-between py-1.5 border-b border-[#27272A]/80">
                 <span className="text-slate-400 font-mono">Email</span>
                 <span className="font-mono text-slate-200">{admin?.email || 'admin@rakshith.dev'}</span>
               </div>
-              <div className="flex items-center justify-between py-1.5 border-b border-slate-800/80">
+              <div className="flex items-center justify-between py-1.5 border-b border-[#27272A]/80">
                 <span className="text-slate-400 font-mono">Role</span>
-                <span className="px-2 py-0.5 rounded bg-blue-500/20 text-cyan-300 font-mono text-[11px]">
+                <span className="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-400 font-mono text-[11px]">
                   {admin?.role || 'admin'}
                 </span>
               </div>
@@ -316,22 +316,22 @@ export const SecurityManager = ({ triggerToast }) => {
           </div>
 
           {/* Password Policy Guidelines */}
-          <div className="glass-card p-6 rounded-3xl border border-slate-800 space-y-3">
+          <div className="bg-[#141418] border border-[#27272A] p-6 rounded-3xl border border-[#27272A] space-y-3">
             <h4 className="text-sm font-bold text-white flex items-center gap-2">
               <ShieldCheck size={18} className="text-emerald-400" />
               <span>Security Recommendations</span>
             </h4>
             <ul className="text-xs text-slate-400 space-y-2">
               <li className="flex items-start gap-2">
-                <CheckCircle2 size={14} className="text-cyan-400 shrink-0 mt-0.5" />
+                <CheckCircle2 size={14} className="text-emerald-300 shrink-0 mt-0.5" />
                 <span>Use at least 8 characters with mixed case letters, numbers, and symbols.</span>
               </li>
               <li className="flex items-start gap-2">
-                <CheckCircle2 size={14} className="text-cyan-400 shrink-0 mt-0.5" />
+                <CheckCircle2 size={14} className="text-emerald-300 shrink-0 mt-0.5" />
                 <span>Never share your admin password or store credentials in unencrypted notes.</span>
               </li>
               <li className="flex items-start gap-2">
-                <CheckCircle2 size={14} className="text-cyan-400 shrink-0 mt-0.5" />
+                <CheckCircle2 size={14} className="text-emerald-300 shrink-0 mt-0.5" />
                 <span>Session tokens expire automatically after 30 days of inactivity.</span>
               </li>
             </ul>

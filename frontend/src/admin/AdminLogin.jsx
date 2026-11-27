@@ -9,7 +9,6 @@ import {
   ArrowRight,
   AlertCircle,
   Loader2,
-  Sparkles,
   ArrowLeft,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext.jsx';
@@ -25,7 +24,6 @@ export const AdminLogin = () => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
-  // If already logged in, redirect
   React.useEffect(() => {
     if (isAuthenticated) {
       navigate('/admin');
@@ -63,136 +61,126 @@ export const AdminLogin = () => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center p-4 relative bg-[#030712] overflow-hidden">
-      {/* Background Neon ambient spheres */}
-      <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-blue-600/15 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-purple-600/15 rounded-full blur-3xl pointer-events-none" />
+    <div className="min-h-screen flex items-center justify-center p-4 relative bg-[#09090B] overflow-hidden text-[#F4F4F5]">
+      {/* Background emerald radial blur */}
+      <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-emerald-500/10 rounded-full blur-[140px] pointer-events-none" />
 
       <div className="w-full max-w-md relative z-10">
-        {/* Back to Portfolio Link */}
         <div className="mb-6">
           <Link
             to="/"
-            className="inline-flex items-center gap-2 text-xs font-semibold text-slate-400 hover:text-cyan-400 transition-colors"
+            className="inline-flex items-center gap-2 text-xs font-mono text-[#A1A1AA] hover:text-emerald-400 transition-colors"
           >
-            <ArrowLeft size={16} />
+            <ArrowLeft size={15} />
             <span>Back to Public Portfolio</span>
           </Link>
         </div>
 
         {/* Login Card */}
-        <div className="glass-card p-8 sm:p-10 rounded-3xl border border-slate-800 shadow-2xl relative overflow-hidden">
+        <div className="p-8 sm:p-9 rounded-2xl bg-[#141418] border border-[#27272A] shadow-2xl relative overflow-hidden">
           {/* Top highlight bar */}
-          <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-blue-500 via-indigo-500 to-cyan-400" />
+          <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-emerald-500 via-teal-400 to-emerald-600" />
 
           {/* Logo / Header */}
-          <div className="text-center mb-8">
-            <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-blue-600 via-indigo-600 to-cyan-400 flex items-center justify-center text-white mx-auto shadow-lg shadow-blue-600/30 mb-4">
-              <Shield size={28} />
+          <div className="text-center mb-7">
+            <div className="w-12 h-12 rounded-xl bg-[#09090B] border border-[#27272A] flex items-center justify-center text-emerald-400 mx-auto shadow-md mb-3.5">
+              <Shield size={24} />
             </div>
-            <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+            <h1 className="text-2xl font-heading font-extrabold text-[#F4F4F5] tracking-tight">
               Admin Portal
             </h1>
-            <p className="text-xs text-slate-400 font-mono mt-1">
+            <p className="text-xs text-zinc-400 font-mono mt-1">
               Rakshith H R – Management Console
             </p>
           </div>
 
           {/* Error Banner */}
           {error && (
-            <div className="mb-6 p-4 rounded-2xl bg-red-500/10 border border-red-500/30 text-red-300 text-xs flex items-center gap-3">
-              <AlertCircle size={18} className="shrink-0 text-red-400" />
+            <div className="mb-5 p-3.5 rounded-xl bg-red-500/10 border border-red-500/30 text-red-300 text-xs font-mono flex items-center gap-2.5">
+              <AlertCircle size={16} className="shrink-0 text-red-400" />
               <span>{error}</span>
             </div>
           )}
 
           {/* Form */}
-          <form onSubmit={handleSubmit} className="space-y-5">
+          <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <label className="block text-xs font-mono text-slate-300 mb-1.5">
+              <label className="block text-xs font-mono text-zinc-300 mb-1.5">
                 Admin Email
               </label>
               <div className="relative">
-                <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
-                  <Mail size={18} />
+                <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-zinc-400">
+                  <Mail size={16} />
                 </div>
                 <input
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="admin@rakshith.dev"
-                  className="w-full pl-10 pr-4 py-3 rounded-xl glass-input text-sm"
+                  className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-[#09090B] border border-[#27272A] text-xs font-mono text-[#F4F4F5] focus:outline-none focus:border-emerald-500 transition-colors"
                   required
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-xs font-mono text-slate-300 mb-1.5">
+              <label className="block text-xs font-mono text-zinc-300 mb-1.5">
                 Password
               </label>
               <div className="relative">
-                <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
-                  <Lock size={18} />
+                <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-zinc-400">
+                  <Lock size={16} />
                 </div>
                 <input
                   type={showPassword ? 'text' : 'password'}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••"
-                  className="w-full pl-10 pr-11 py-3 rounded-xl glass-input text-sm"
+                  className="w-full pl-10 pr-11 py-2.5 rounded-xl bg-[#09090B] border border-[#27272A] text-xs font-mono text-[#F4F4F5] focus:outline-none focus:border-emerald-500 transition-colors"
                   required
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-white"
+                  className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-zinc-400 hover:text-white"
                 >
-                  {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                  {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
                 </button>
               </div>
             </div>
 
-            {/* Quick Demo Fill button (Only visible during local development) */}
+            {/* Quick Demo Fill button */}
             {isDev && (
               <div className="flex items-center justify-between text-xs pt-1">
-                <span className="text-slate-400">Dev Mode: admin@rakshith.dev / admin123</span>
+                <span className="text-[11px] font-mono text-zinc-500">Dev Mode</span>
                 <button
                   type="button"
                   onClick={fillDemoCredentials}
-                  className="text-cyan-400 hover:underline font-mono"
+                  className="text-xs font-mono text-emerald-400 hover:underline"
                 >
-                  Auto Fill
+                  Autofill Credentials
                 </button>
               </div>
             )}
 
-            {/* Sign in Button */}
             <button
               type="submit"
               disabled={loading}
-              className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-500 hover:from-blue-500 hover:to-cyan-400 shadow-lg shadow-blue-500/25 hover:shadow-blue-500/40 hover:scale-[1.01] active:scale-[0.99] transition-all disabled:opacity-70 disabled:cursor-not-allowed"
+              className="w-full mt-2 py-3 rounded-xl text-xs font-mono font-semibold text-black bg-emerald-500 hover:bg-emerald-400 disabled:opacity-50 transition-all flex items-center justify-center gap-2 shadow-md shadow-emerald-500/20"
             >
               {loading ? (
                 <>
-                  <Loader2 size={18} className="animate-spin" />
-                  <span>Authenticating...</span>
+                  <Loader2 size={14} className="animate-spin" />
+                  <span>AUTHENTICATING...</span>
                 </>
               ) : (
                 <>
-                  <span>Sign In to Dashboard</span>
-                  <ArrowRight size={18} />
+                  <span>SIGN IN TO CONSOLE</span>
+                  <ArrowRight size={14} />
                 </>
               )}
             </button>
           </form>
-
-          {/* Security notice */}
-          <div className="mt-8 pt-6 border-t border-slate-800 text-center">
-            <p className="text-[11px] text-slate-500 font-mono">
-              Secured with JWT authentication & bcrypt hashing
-            </p>
-          </div>
         </div>
       </div>
     </div>

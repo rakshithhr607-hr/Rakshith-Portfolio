@@ -32,6 +32,10 @@ const certificationSchema = new mongoose.Schema(
       type: String,
       default: '',
     },
+    certificateImagePublicId: {
+      type: String,
+      default: '',
+    },
     skillsCovered: {
       type: [String],
       default: [],
