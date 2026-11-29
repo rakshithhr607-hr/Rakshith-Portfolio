@@ -83,7 +83,7 @@ export const Footer = () => {
           <p>© {new Date().getFullYear()} Rakshith H R. All rights reserved.</p>
           <p className="flex items-center gap-2">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-            <span>Signal Emerald Dark • Anti-Gravity Active</span>
+            <span> Signal Emerald Dark </span>
           </p>
         </div>
       </div>
